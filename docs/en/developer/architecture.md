@@ -45,7 +45,7 @@ Three things are worth noticing. First, compilation happens on the **complete ca
 | Execution | Rust `sessions/`, `kernels/` | Current counts, tick, execution status, RNG, runtime parameters | Rewriting Python-side declarations |
 | Output | Rust `output/` and Python wrappers | History rows, observation projections, parameter log, checkpoints | Replacing the current state |
 
-[PopulationBuilder](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/builder/_base.py) splits its entry point into `_compile_products()`, `_publish_and_build()`, and `_build_published()`. That split establishes every later boundary: hook selectors, observation groups, and history dimensions must bind to **final** indices, never to pre-compression coordinates.
+[PopulationBuilder](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/builder/_base.py) splits its entry point into `_compile_products()`, `_publish_and_build()`, and `_build_published()`. That split establishes every later boundary: hook selectors, observation groups, and history dimensions must bind to **final** indices, never to pre-compression coordinates.
 
 ## Who owns the data and the execution right
 
@@ -110,10 +110,10 @@ The test is not which layer feels more natural, but **which copy becomes the aut
 
 ## Source and verification entry points
 
-- [rust_backend.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/backends/rust/rust_backend.py): contract conversion, session calls, snapshots, and parameter writes.
-- [materialize.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/contracts/materialize.py): the draft-to-`Blueprint`/`Params` copy rules.
-- [Rust model](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/model/mod.rs): native data organisation; read alongside the Python contracts.
-- [test_contracts_materialize.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_contracts_materialize.py): field mappings, name directories, custom values, array isolation, parameter-only materialisation.
-- [test_hook_transaction_contract.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_hook_transaction_contract.py): current native values, callback channels, and spatial execution ownership.
+- [rust_backend.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/backends/rust/rust_backend.py): contract conversion, session calls, snapshots, and parameter writes.
+- [materialize.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/contracts/materialize.py): the draft-to-`Blueprint`/`Params` copy rules.
+- [Rust model](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/model/mod.rs): native data organisation; read alongside the Python contracts.
+- [test_contracts_materialize.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_contracts_materialize.py): field mappings, name directories, custom values, array isolation, parameter-only materialisation.
+- [test_hook_transaction_contract.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_hook_transaction_contract.py): current native values, callback channels, and spatial execution ownership.
 
 When changing the owner of a piece of data, follow construction, transfer, execution, snapshots, and restoration. One successful run producing identical numbers cannot establish that sharing and restoration still behave correctly.

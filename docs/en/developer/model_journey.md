@@ -185,15 +185,15 @@ The narrative above explains the complete chain. This table helps an agent locat
 
 | Implementation entry | Responsibility here |
 | --- | --- |
-| [PopulationBuilder](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/builder/_base.py): `_compile_products()`, `_publish_and_build()`, `_build_published()` | Compilation, publication, session and recording initialization |
-| [build_registry()](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/builder/_registry_builder.py) | Complete species catalog |
-| [build_discrete_engine_config()](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/model/assembly.py) | Internal two-age representation |
-| [compile_definition()](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/model/definition_compiler.py) | Declarations and candidate genetic products |
-| [plan_projection() / publish_products()](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/model/publication.py) | Reachability and coordinated projection |
-| [materialize()](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/contracts/materialize.py), [RustDiscreteLifecycleBackend](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/backends/rust/rust_backend.py) | Cross-language contracts and adaptation |
-| [DiscreteGenerationSession](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/sessions/discrete_generation.rs) | Native state, batch loop, and recording |
-| [compile_recording_plan()](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/output/_recording.py) | Output layout and names |
+| [PopulationBuilder](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/builder/_base.py): `_compile_products()`, `_publish_and_build()`, `_build_published()` | Compilation, publication, session and recording initialization |
+| [build_registry()](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/builder/_registry_builder.py) | Complete species catalog |
+| [build_discrete_engine_config()](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/model/assembly.py) | Internal two-age representation |
+| [compile_definition()](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/model/definition_compiler.py) | Declarations and candidate genetic products |
+| [plan_projection() / publish_products()](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/model/publication.py) | Reachability and coordinated projection |
+| [materialize()](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/contracts/materialize.py), [RustDiscreteLifecycleBackend](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/backends/rust/rust_backend.py) | Cross-language contracts and adaptation |
+| [DiscreteGenerationSession](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/sessions/discrete_generation.rs) | Native state, batch loop, and recording |
+| [compile_recording_plan()](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/output/_recording.py) | Output layout and names |
 
-Catalogs, projection, shapes, early/late counts, final state, default observation, and raw history were checked with the same inputs. Existing [publication contracts](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_publication_contracts.py), [materialize contracts](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_contracts_materialize.py), and [recording lifecycle](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_run_state_and_recording_lifecycle.py) tests protect indices, isolation, and execution/recording boundaries respectively. They do not replace validation of every other model combination.
+Catalogs, projection, shapes, early/late counts, final state, default observation, and raw history were checked with the same inputs. Existing [publication contracts](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_publication_contracts.py), [materialize contracts](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_contracts_materialize.py), and [recording lifecycle](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_run_state_and_recording_lifecycle.py) tests protect indices, isolation, and execution/recording boundaries respectively. They do not replace validation of every other model combination.
 
 Continue with [How one reproduction stage is calculated](reproduction.md) to unpack the “200 offspring” step.

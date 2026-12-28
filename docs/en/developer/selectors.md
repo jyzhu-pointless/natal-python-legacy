@@ -59,7 +59,7 @@ So deciding whether a selector matches requires knowing **which entry point it t
 
 ## From pattern to coordinates: `IndividualSelector`
 
-[IndividualSelector](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/patterns/individual_selector.py) combines conditions across the three axes into one immutable, hashable rule:
+[IndividualSelector](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/patterns/individual_selector.py) combines conditions across the three axes into one immutable, hashable rule:
 
 - inside one selector, **fields are ANDed** (the genotype and "female" must both hold);
 - multiple values of one field are **ORed** (`{A,a}`, or `sex=["female","male"]`);
@@ -125,13 +125,13 @@ The ordinary pattern matching semantics above remain unchanged: omitted groups i
 
 | Entry point | Responsibility in this chapter |
 | --- | --- |
-| [patterns/parser.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/patterns/parser.py) | Pattern grammar and parse cache |
-| [patterns/elements/](https://github.com/jyzhu-pointless/natal-core/tree/main/src/natal/frontend/patterns/elements) | Atoms, chromosome pairs, and diploid/haploid pattern elements |
-| [patterns/individual_selector.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/patterns/individual_selector.py) | Three-axis combination, mask compilation, empty-mask error |
-| [patterns/selector.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/patterns/selector.py): `resolve_zygote_type()` | `|` promotion for unordered species and index resolution |
-| [registry/index.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/registry/index.py): `resolve_ztype_indices()` | Landing a pattern on indices |
-| [output/observation.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/output/observation.py): `build_mask_from_selectors()` | How observation groups become masks |
+| [patterns/parser.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/patterns/parser.py) | Pattern grammar and parse cache |
+| [patterns/elements/](https://github.com/jyzhu-pointless/natal-python-legacy/tree/main/src/natal/frontend/patterns/elements) | Atoms, chromosome pairs, and diploid/haploid pattern elements |
+| [patterns/individual_selector.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/patterns/individual_selector.py) | Three-axis combination, mask compilation, empty-mask error |
+| [patterns/selector.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/patterns/selector.py): `resolve_zygote_type()` | `|` promotion for unordered species and index resolution |
+| [registry/index.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/registry/index.py): `resolve_ztype_indices()` | Landing a pattern on indices |
+| [output/observation.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/output/observation.py): `build_mask_from_selectors()` | How observation groups become masks |
 
-The grammar behaviour, the three error classes, the unordered entry-point difference, selector combination, and the empty-mask error were all verified from one set of inputs. Among the existing tests, [test_genetic_patterns.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_genetic_patterns.py) protects the pre-existing grammar behaviour; the entry-point difference and error classification are the new cases added here.
+The grammar behaviour, the three error classes, the unordered entry-point difference, selector combination, and the empty-mask error were all verified from one set of inputs. Among the existing tests, [test_genetic_patterns.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_genetic_patterns.py) protects the pre-existing grammar behaviour; the entry-point difference and error classification are the new cases added here.
 
 Next, read [From declaration to compiled products](model.md) to see how these selections are organised into one reproducible compilation.

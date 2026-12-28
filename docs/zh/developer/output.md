@@ -30,10 +30,10 @@
 
 ## 代码与测试入口
 
-- [output/observation.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/output/observation.py)：观测组、掩码与投影。
-- [output/_recording.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/output/_recording.py)：记录计划与掩码的编译。
-- [output/history.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/output/history.py)：布局、模式、行访问与截断。
-- [rust/src/output/history.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/output/history.rs)、[parameter_log.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/output/parameter_log.rs)：原生行与日志存储。
-- [test_history_observation_contract.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_history_observation_contract.py)、[test_native_history_contracts.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_native_history_contracts.py)、[test_run_state_and_recording_lifecycle.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_run_state_and_recording_lifecycle.py)：记录与恢复合同。
+- [output/observation.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/output/observation.py)：观测组、掩码与投影。
+- [output/_recording.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/output/_recording.py)：记录计划与掩码的编译。
+- [output/history.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/output/history.py)：布局、模式、行访问与截断。
+- [rust/src/output/history.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/output/history.rs)、[parameter_log.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/output/parameter_log.rs)：原生行与日志存储。
+- [test_history_observation_contract.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_history_observation_contract.py)、[test_native_history_contracts.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_native_history_contracts.py)、[test_run_state_and_recording_lifecycle.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_run_state_and_recording_lifecycle.py)：记录与恢复合同。
 
 从[观测如何从状态生成结果](observation.md)开始读这条线，或回到[项目架构与职责边界](architecture.md)重新建立整体认识。

@@ -39,7 +39,7 @@ Details worth remembering:
 
 Inside one event, declarative slots and callback slots run in a single priority order — **not** "all declarative hooks first, then callbacks". Verified: with a declarative scaling at priority 1 and a callback at priority 5, the recorded order is `callback-first`, `callback-early` (the callback runs later within each event) and the final counts are the result of one scaling applied to the juveniles (per sex `[6.25, 12.5, 6.25]`).
 
-On the Rust side, [HookProgram](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/hooks/interpreter.rs) validates operation codes before executing, so an unknown opcode errors out instead of partially applying earlier operations; any slot requesting a stop short-circuits the whole event immediately.
+On the Rust side, [HookProgram](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/hooks/interpreter.rs) validates operation codes before executing, so an unknown opcode errors out instead of partially applying earlier operations; any slot requesting a stop short-circuits the whole event immediately.
 
 ## Selection scope
 
@@ -71,11 +71,11 @@ That last row matches the rule from the selectors chapter: on a path that needs 
 
 | Entry point | Responsibility in this chapter |
 | --- | --- |
-| [hooks/_compile.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/hooks/_compile.py) | Parsing one call, de-duplication, selector compilation, slot assembly |
-| [hooks/entry/declarative.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/hooks/entry/declarative.py) | Parameters and semantics of the `Op.*` operations |
-| [rust/src/hooks/interpreter.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/hooks/interpreter.rs) | `execute_event()`: slot walk, opcode validation, stop short-circuit |
-| [hooks/tick_context.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/hooks/tick_context.py) | The state, parameters, RNG, and `stop()` a callback sees |
+| [hooks/_compile.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/hooks/_compile.py) | Parsing one call, de-duplication, selector compilation, slot assembly |
+| [hooks/entry/declarative.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/hooks/entry/declarative.py) | Parameters and semantics of the `Op.*` operations |
+| [rust/src/hooks/interpreter.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/hooks/interpreter.rs) | `execute_event()`: slot walk, opcode validation, stop short-circuit |
+| [hooks/tick_context.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/hooks/tick_context.py) | The state, parameters, RNG, and `stop()` a callback sees |
 
-Mixed ordering, priority assignment, same-object de-duplication, scope selection, type retention, and the declarative stop were all verified from one set of inputs. Among the existing tests, [test_hook_transaction_contract.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_hook_transaction_contract.py) and [test_manual_finish_event_contract.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_manual_finish_event_contract.py) protect hook compilation and event boundaries.
+Mixed ordering, priority assignment, same-object de-duplication, scope selection, type retention, and the declarative stop were all verified from one set of inputs. Among the existing tests, [test_hook_transaction_contract.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_hook_transaction_contract.py) and [test_manual_finish_event_contract.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_manual_finish_event_contract.py) protect hook compilation and event boundaries.
 
 Next, read [Callback transactions, failure, and stop boundaries](transactions.md).

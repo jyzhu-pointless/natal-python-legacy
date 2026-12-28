@@ -76,13 +76,13 @@ flowchart TD
 
 | 实现入口 | 本章对应职责 |
 | --- | --- |
-| [genetics/compile.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/genetics/compile.py)：`project_mendelian_maps()`、`compile_modifier_maps()` | 基线与修饰器应用 |
-| [builder/_registry_builder.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/builder/_registry_builder.py)：`rebuild_config_maps()` | 组装有序修饰器列表并应用一次 |
-| [model/definition_compiler.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/model/definition_compiler.py)：`compile_definition()` | 预设排序、fitness 插位、手动修饰器追加与失败回滚 |
-| [presets/](https://github.com/jyzhu-pointless/natal-core/tree/main/src/natal/frontend/presets) | 打包好的规则集合（驱动、突变、细胞质等） |
-| [modifiers/](https://github.com/jyzhu-pointless/natal-core/tree/main/src/natal/frontend/modifiers) | 单项转换规则的条件与可调用对象 |
-| [genetics/matrices.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/genetics/matrices.py)：`validate_meiosis_table()` | 行和为 1 的检查点 |
+| [genetics/compile.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/genetics/compile.py)：`project_mendelian_maps()`、`compile_modifier_maps()` | 基线与修饰器应用 |
+| [builder/_registry_builder.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/builder/_registry_builder.py)：`rebuild_config_maps()` | 组装有序修饰器列表并应用一次 |
+| [model/definition_compiler.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/model/definition_compiler.py)：`compile_definition()` | 预设排序、fitness 插位、手动修饰器追加与失败回滚 |
+| [presets/](https://github.com/jyzhu-pointless/natal-python-legacy/tree/main/src/natal/frontend/presets) | 打包好的规则集合（驱动、突变、细胞质等） |
+| [modifiers/](https://github.com/jyzhu-pointless/natal-python-legacy/tree/main/src/natal/frontend/modifiers) | 单项转换规则的条件与可调用对象 |
+| [genetics/matrices.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/genetics/matrices.py)：`validate_meiosis_table()` | 行和为 1 的检查点 |
 
-本章的突变数值（0.9/0.81 对照）、重组配子分布（0.25 × 4）、行和为 1 与预设绑定报错均由同一组输入核验。既有测试中，[test_point_mutation_dynamics.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_point_mutation_dynamics.py) 与 [test_complex_genetics_e2e.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_complex_genetics_e2e.py) 保护已有规则的端到端行为。
+本章的突变数值（0.9/0.81 对照）、重组配子分布（0.25 × 4）、行和为 1 与预设绑定报错均由同一组输入核验。既有测试中，[test_point_mutation_dynamics.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_point_mutation_dynamics.py) 与 [test_complex_genetics_e2e.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_complex_genetics_e2e.py) 保护已有规则的端到端行为。
 
 下一步阅读[可达性、索引压缩与模型发布](publication.md)，看这份完整目录如何变成最终运行布局。

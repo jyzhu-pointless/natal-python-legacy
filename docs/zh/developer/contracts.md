@@ -82,13 +82,13 @@ flowchart LR
 
 | 实现入口 | 本章对应职责 |
 | --- | --- |
-| [contracts/blueprint.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/contracts/blueprint.py) | 冻结合同的字段与 `frozen()` |
-| [contracts/params.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/contracts/params.py) | 运行期可变合同的字段 |
-| [contracts/materialize.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/contracts/materialize.py) | 字段转换、复制、哨兵与字段源表 |
-| [rust/src/model/python.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/model/python.rs) | 原生读取器与连续性要求 |
-| [rust/src/model/validation.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/model/validation.rs) | 状态与取值域校验 |
-| [backends/rust/rust_backend.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/backends/rust/rust_backend.py) | 会话创建与参数刷新适配 |
+| [contracts/blueprint.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/contracts/blueprint.py) | 冻结合同的字段与 `frozen()` |
+| [contracts/params.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/contracts/params.py) | 运行期可变合同的字段 |
+| [contracts/materialize.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/contracts/materialize.py) | 字段转换、复制、哨兵与字段源表 |
+| [rust/src/model/python.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/model/python.rs) | 原生读取器与连续性要求 |
+| [rust/src/model/validation.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/model/validation.rs) | 状态与取值域校验 |
+| [backends/rust/rust_backend.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/backends/rust/rust_backend.py) | 会话创建与参数刷新适配 |
 
-本章的复制隔离、只读冻结、连续性要求、字段源不复制与哨兵形状均由同一组输入核验。既有测试中，[test_contracts_materialize.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_contracts_materialize.py) 与 [test_native_session_contracts.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_native_session_contracts.py) 保护合同映射与原生会话行为。
+本章的复制隔离、只读冻结、连续性要求、字段源不复制与哨兵形状均由同一组输入核验。既有测试中，[test_contracts_materialize.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_contracts_materialize.py) 与 [test_native_session_contracts.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_native_session_contracts.py) 保护合同映射与原生会话行为。
 
 下一步阅读[会话如何推进一次模拟](runtime.md)，看这些数据如何在原生会话里被推进。

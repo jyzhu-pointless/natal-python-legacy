@@ -19,7 +19,7 @@
 
 这些约束不适合拆进单一专题，但改动算法时都会被碰到：
 
-- **后代张量的累加顺序固定**。[offspring.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/offspring.rs) 的 `compute_offspring_tensor_flat()` 按 `(gf, gm, go, hf, hm)` 嵌套求 `P[gf, gm, go] = Σ meiosis_f[gf, hf] · meiosis_m[gm, hm] · fusion[hf, hm, go]`，跳过为零的项，并显式保持逐项累加顺序。源码注释禁止重结合、向量化或融合乘加：Python 侧与原生侧要求位级一致。
+- **后代张量的累加顺序固定**。[offspring.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/offspring.rs) 的 `compute_offspring_tensor_flat()` 按 `(gf, gm, go, hf, hm)` 嵌套求 `P[gf, gm, go] = Σ meiosis_f[gf, hf] · meiosis_m[gm, hm] · fusion[hf, hm, go]`，跳过为零的项，并显式保持逐项累加顺序。源码注释禁止重结合、向量化或融合乘加：Python 侧与原生侧要求位级一致。
 - **概率损失不重新归一化**。P 的某个亲本切片总和可以小于 1，这是允许表达的损失；只有随机路径在"先按总和抽样存活卵数"之后才用条件概率分配类型。
 - **零权重行不参与除法**。交配概率的行和必须有限且大于阈值才做归一化，否则整行置零，避免"没有可用雄性"变成 NaN 或均匀交配。
 - **密度调节先于生存**。顺序改变会改变同一组参数的结果，见[密度调节与平衡量如何计算](density_regulation.md)。
@@ -37,11 +37,11 @@
 
 ## 代码与测试入口
 
-- [offspring.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/offspring.rs)：后代张量推导。
-- [discrete_generation.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/discrete_generation.rs)：离散阶段与融合一步。
-- [age_structured.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/age_structured.rs)：年龄结构阶段与精子存储。
-- [density_regulation.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/density_regulation.rs) 与 [equilibrium.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/equilibrium.rs)：曲线与平衡量。
-- [rng.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/rng.rs)：抽样分布与随机流。
-- [test_offspring_alignment.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_offspring_alignment.py)、[test_offspring_single_derivation.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_offspring_single_derivation.py)、[test_rust_discrete_lifecycle.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_rust_discrete_lifecycle.py)：数值与生命周期合同。
+- [offspring.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/offspring.rs)：后代张量推导。
+- [discrete_generation.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/discrete_generation.rs)：离散阶段与融合一步。
+- [age_structured.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/age_structured.rs)：年龄结构阶段与精子存储。
+- [density_regulation.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/density_regulation.rs) 与 [equilibrium.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/equilibrium.rs)：曲线与平衡量。
+- [rng.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/rng.rs)：抽样分布与随机流。
+- [test_offspring_alignment.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_offspring_alignment.py)、[test_offspring_single_derivation.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_offspring_single_derivation.py)、[test_rust_discrete_lifecycle.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_rust_discrete_lifecycle.py)：数值与生命周期合同。
 
 从[一次繁殖如何计算](reproduction.md)开始读数值主线，或从[项目架构与职责边界](architecture.md)重新建立整体认识。

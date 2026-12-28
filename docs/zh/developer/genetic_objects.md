@@ -15,7 +15,7 @@
 | 基因座 | `Locus` | 无独立实体，由基因座持有等位基因集合 |
 | 等位基因 | 无独立结构，`Gene` 注册到 `Locus` 上 | `Gene`（也可写作 `Allele`） |
 
-结构层描述“这个物种允许什么”，并且是唯一可以修改的地方：加染色体、加位点、注册等位基因都在这一层。实体层描述“在这些允许之中，当前讨论的是哪一个”，由结构层按需生成并缓存。[Species](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/genetics/structures/species.py)、[Chromosome](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/genetics/structures/chromosome.py)、[Locus](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/genetics/structures/locus.py) 属于前者，[Gene](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/genetics/entities/gene.py)、[Haplotype](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/genetics/entities/haplotype.py)、[Genotype](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/genetics/entities/genotype.py) 属于后者。
+结构层描述“这个物种允许什么”，并且是唯一可以修改的地方：加染色体、加位点、注册等位基因都在这一层。实体层描述“在这些允许之中，当前讨论的是哪一个”，由结构层按需生成并缓存。[Species](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/genetics/structures/species.py)、[Chromosome](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/genetics/structures/chromosome.py)、[Locus](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/genetics/structures/locus.py) 属于前者，[Gene](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/genetics/entities/gene.py)、[Haplotype](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/genetics/entities/haplotype.py)、[Genotype](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/genetics/entities/genotype.py) 属于后者。
 
 ## 对象关系图
 
@@ -156,13 +156,13 @@ GType 0：A@default        GType 1：A@drive            …
 
 | 实现入口 | 本章对应职责 |
 | --- | --- |
-| [structures/_base.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/genetics/structures/_base.py) | 结构的父子注册与查询 |
-| [structures/_enumeration.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/genetics/structures/_enumeration.py) | 单倍体、基因型枚举与有序/无序计数 |
-| [structures/_helpers.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/genetics/structures/_helpers.py)：`canonical_haploid_pair()` | 整条同源染色体规范化的位置 |
-| [entities/_base.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/genetics/entities/_base.py) | 实体缓存与自动注册 |
-| [entities/genotype.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/genetics/entities/genotype.py)：`to_string()` | 基因型字符串与缓存键 |
-| [builder/_registry_builder.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/builder/_registry_builder.py)：`build_registry()` | 标签叉积展开成完整目录 |
+| [structures/_base.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/genetics/structures/_base.py) | 结构的父子注册与查询 |
+| [structures/_enumeration.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/genetics/structures/_enumeration.py) | 单倍体、基因型枚举与有序/无序计数 |
+| [structures/_helpers.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/genetics/structures/_helpers.py)：`canonical_haploid_pair()` | 整条同源染色体规范化的位置 |
+| [entities/_base.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/genetics/entities/_base.py) | 实体缓存与自动注册 |
+| [entities/genotype.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/genetics/entities/genotype.py)：`to_string()` | 基因型字符串与缓存键 |
+| [builder/_registry_builder.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/builder/_registry_builder.py)：`build_registry()` | 标签叉积展开成完整目录 |
 
-本章的六类型目录、九/六与二十七/六十四对比、标签叉积的 12/6 目录、XY 系统的 4/8 单倍体与 100/100 结果，均由同一组输入在本地核验；脚本与结果随本批交付记录保存，不在正文中伪造可执行示例。既有测试中，[test_genetic_structures.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_genetic_structures.py)、[test_genetic_entities.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_genetic_entities.py) 与 [test_species_structure_validation.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_species_structure_validation.py) 覆盖枚举、实体缓存与结构校验的既有行为，不能替代本章新增的多位点与标签案例。
+本章的六类型目录、九/六与二十七/六十四对比、标签叉积的 12/6 目录、XY 系统的 4/8 单倍体与 100/100 结果，均由同一组输入在本地核验；脚本与结果随本批交付记录保存，不在正文中伪造可执行示例。既有测试中，[test_genetic_structures.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_genetic_structures.py)、[test_genetic_entities.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_genetic_entities.py) 与 [test_species_structure_validation.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_species_structure_validation.py) 覆盖枚举、实体缓存与结构校验的既有行为，不能替代本章新增的多位点与标签案例。
 
 下一步阅读[类型目录、索引与数组坐标](data_layout.md)，把这些对象变成数组下标。

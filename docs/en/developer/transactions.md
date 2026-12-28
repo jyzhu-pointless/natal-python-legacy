@@ -84,11 +84,11 @@ An exception raised in a callback:
 
 | Entry point | Responsibility in this chapter |
 | --- | --- |
-| [rust/src/hooks/transaction.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/hooks/transaction.rs) | HookTransaction: the candidate, its `active` lifetime, and the commit |
-| [hooks/_transaction.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/hooks/_transaction.py) | The `EventTransaction` protocol and `HookRng`'s lifetime check |
-| [hooks/tick_context.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/hooks/tick_context.py) | `ctx.state` / `ctx.params` / `ctx.rng` / `ctx.stop()` |
-| [kernels/age_structured.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/age_structured.rs): `EcoCtx::commit()` | Boundary commits and the parameter journal |
+| [rust/src/hooks/transaction.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/hooks/transaction.rs) | HookTransaction: the candidate, its `active` lifetime, and the commit |
+| [hooks/_transaction.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/hooks/_transaction.py) | The `EventTransaction` protocol and `HookRng`'s lifetime check |
+| [hooks/tick_context.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/hooks/tick_context.py) | `ctx.state` / `ctx.params` / `ctx.rng` / `ctx.stop()` |
+| [kernels/age_structured.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/age_structured.rs): `EcoCtx::commit()` | Boundary commits and the parameter journal |
 
-Earlier-commit survival, handle expiry, sampler identity, failure propagation, and the stop boundary were all verified from one set of inputs. Among the existing tests, [test_hook_transaction_contract.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_hook_transaction_contract.py) and [test_manual_event_failure_contract.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_manual_event_failure_contract.py) protect the transaction boundaries.
+Earlier-commit survival, handle expiry, sampler identity, failure propagation, and the stop boundary were all verified from one set of inputs. Among the existing tests, [test_hook_transaction_contract.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_hook_transaction_contract.py) and [test_manual_event_failure_contract.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_manual_event_failure_contract.py) protect the transaction boundaries.
 
 Next, read [How a spatial model is built and shares data](spatial.md).

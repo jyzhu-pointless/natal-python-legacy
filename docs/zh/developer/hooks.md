@@ -39,7 +39,7 @@ flowchart TD
 
 同一事件内，声明式槽与回调槽按 priority 混合执行，**不是"先跑完所有声明式再跑回调"**。核验：priority 1 的声明式缩放与 priority 5 的回调，执行顺序是 `callback-first`、`callback-early`（各自事件内回调在后），最终数量是对幼体应用一次缩放后的结果（每性别 `[6.25, 12.5, 6.25]`）。
 
-Rust 侧 [HookProgram](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/hooks/interpreter.rs) 在执行前先校验操作码，遇到未知操作码直接报错，而不是部分应用前面的操作；任一槽请求停止都会立即短路整个事件。
+Rust 侧 [HookProgram](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/hooks/interpreter.rs) 在执行前先校验操作码，遇到未知操作码直接报错，而不是部分应用前面的操作；任一槽请求停止都会立即短路整个事件。
 
 ## 选择集与作用域
 
@@ -71,11 +71,11 @@ Rust 侧 [HookProgram](https://github.com/jyzhu-pointless/natal-core/blob/main/r
 
 | 实现入口 | 本章对应职责 |
 | --- | --- |
-| [hooks/_compile.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/hooks/_compile.py) | 单个调用的解析、去重、选择器编译与槽位组装 |
-| [hooks/entry/declarative.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/hooks/entry/declarative.py) | `Op.*` 声明式操作的参数与语义 |
-| [rust/src/hooks/interpreter.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/hooks/interpreter.rs) | `execute_event()`：槽位遍历、操作码校验、停止短路 |
-| [hooks/tick_context.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/hooks/tick_context.py) | 回调可用的状态、参数、RNG 与 `stop()` |
+| [hooks/_compile.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/hooks/_compile.py) | 单个调用的解析、去重、选择器编译与槽位组装 |
+| [hooks/entry/declarative.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/hooks/entry/declarative.py) | `Op.*` 声明式操作的参数与语义 |
+| [rust/src/hooks/interpreter.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/hooks/interpreter.rs) | `execute_event()`：槽位遍历、操作码校验、停止短路 |
+| [hooks/tick_context.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/hooks/tick_context.py) | 回调可用的状态、参数、RNG 与 `stop()` |
 
-本章的混合排序、priority 赋值、同对象去重、作用域选择、类型保留与声明式停止均由同一组输入核验。既有测试中，[test_hook_transaction_contract.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_hook_transaction_contract.py) 与 [test_manual_finish_event_contract.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_manual_finish_event_contract.py) 保护 Hook 编译与事件边界。
+本章的混合排序、priority 赋值、同对象去重、作用域选择、类型保留与声明式停止均由同一组输入核验。既有测试中，[test_hook_transaction_contract.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_hook_transaction_contract.py) 与 [test_manual_finish_event_contract.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_manual_finish_event_contract.py) 保护 Hook 编译与事件边界。
 
 下一步阅读[回调事务、失败与停止边界](transactions.md)。

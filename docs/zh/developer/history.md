@@ -78,11 +78,11 @@ raw 模式的行轴是 `('record', 'sex', 'age', 'ztype')`；样本模型跑 3 �
 
 | 实现入口 | 本章对应职责 |
 | --- | --- |
-| [output/_recording.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/output/_recording.py) | `RecordingPlan` 与计划编译 |
-| [output/history.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/output/history.py)：`PopulationLayout`、`HistorySchema`、`History` | 布局、模式、行访问与截断 |
-| [rust/src/output/history.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/output/history.rs) | 原生存储行 |
-| [rust/src/output/parameter_log.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/output/parameter_log.rs) | 参数日志存储 |
+| [output/_recording.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/output/_recording.py) | `RecordingPlan` 与计划编译 |
+| [output/history.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/output/history.py)：`PopulationLayout`、`HistorySchema`、`History` | 布局、模式、行访问与截断 |
+| [rust/src/output/history.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/output/history.rs) | 原生存储行 |
+| [rust/src/output/parameter_log.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/output/parameter_log.rs) | 参数日志存储 |
 
-本章的两种模式、轴名与形状、记录间隔、淘汰窗口、连续时间线、标签格式与参数日志均由同一组输入核验。既有测试中，[test_history_observation_contract.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_history_observation_contract.py) 与 [test_single_history_contract.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_single_history_contract.py) 保护记录计划与历史合同。
+本章的两种模式、轴名与形状、记录间隔、淘汰窗口、连续时间线、标签格式与参数日志均由同一组输入核验。既有测试中，[test_history_observation_contract.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_history_observation_contract.py) 与 [test_single_history_contract.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_single_history_contract.py) 保护记录计划与历史合同。
 
 下一步阅读[检查点恢复与实验重放](checkpoints.md)。

@@ -68,12 +68,12 @@ So checking stochastic migration means comparing distributions or totals rather 
 
 | Entry point | Responsibility in this chapter |
 | --- | --- |
-| [spatial/migration.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/spatial/migration.py): `fold_migration_csr()`, `MigrationCSR` | Folding adjacency or a kernel into CSR, plus the rate-column rules |
-| [spatial/topology.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/spatial/topology.py) | Grid topologies, wrapping, coordinate normalisation |
-| [kernels/spatial.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/spatial.rs): `migrate_csr_deterministic()`, `migrate_csr_stochastic*()` | The migration kernel: outbound, allocation, residual |
-| [backends/rust/rust_backend.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/backends/rust/rust_backend.py): `rust_migrate_csr_deterministic()` | The Python-side entry point |
-| [spatial/population.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/spatial/population.py): `migration_row()`, `migration_csr` | Inspecting the structure at run time |
+| [spatial/migration.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/spatial/migration.py): `fold_migration_csr()`, `MigrationCSR` | Folding adjacency or a kernel into CSR, plus the rate-column rules |
+| [spatial/topology.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/spatial/topology.py) | Grid topologies, wrapping, coordinate normalisation |
+| [kernels/spatial.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/spatial.rs): `migrate_csr_deterministic()`, `migrate_csr_stochastic*()` | The migration kernel: outbound, allocation, residual |
+| [backends/rust/rust_backend.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/backends/rust/rust_backend.py): `rust_migrate_csr_deterministic()` | The Python-side entry point |
+| [spatial/population.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/spatial/population.py): `migration_row()`, `migration_csr` | Inspecting the structure at run time |
 
-The rate-column shape and its adult-only scalar rule, CSR row normalisation, the isolated deme, total conservation, and the per-deme redistribution were all verified from one set of inputs. Among the existing tests, [test_spatial_migration_conservation.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_spatial_migration_conservation.py) and [test_spatial_population_run.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_spatial_population_run.py) protect migration conservation and spatial runs.
+The rate-column shape and its adult-only scalar rule, CSR row normalisation, the isolated deme, total conservation, and the per-deme redistribution were all verified from one set of inputs. Among the existing tests, [test_spatial_migration_conservation.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_spatial_migration_conservation.py) and [test_spatial_population_run.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_spatial_population_run.py) protect migration conservation and spatial runs.
 
 Next comes the later chapter *How observation turns state into results*.

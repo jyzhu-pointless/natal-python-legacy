@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### Changed
+
+- The legacy Python repository now identifies as NATAL Python Legacy: its GitHub
+  repository, GitHub Pages site, MkDocs site title, README, documentation
+  source links, and package metadata point to `natal-python-legacy` and carry a
+  legacy notice. The PyPI distribution name (`natal-core`), install commands,
+  ReadTheDocs URLs, and Python import name (`natal`) are unchanged so existing
+  installs and links keep working; the `natal-core` name is reserved for the Rust
+  rewrite.
+
 ## v0.3.1 (2026-09-19)
 
 ### Added

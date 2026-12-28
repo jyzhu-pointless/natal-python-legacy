@@ -1,20 +1,28 @@
-# NATAL Core Documentation
+# NATAL Python Legacy Documentation
 
 **N**umerical **A**ggregation **T**oolkit for **A**nalysis of **L**ifecycles
 
-[![GitHub](https://img.shields.io/github/v/release/jyzhu-pointless/natal-core?label=GitHub&color=purple)](https://github.com/jyzhu-pointless/natal-core/releases/latest)
+[![GitHub](https://img.shields.io/github/v/release/jyzhu-pointless/natal-python-legacy?label=GitHub&color=purple)](https://github.com/jyzhu-pointless/natal-python-legacy/releases/latest)
 [![PyPI](https://img.shields.io/pypi/v/natal-core.svg?label=PyPI&color=yellow)](https://pypi.org/project/natal-core/)
 [![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![NumPy](https://img.shields.io/badge/NumPy-2.0.0+-green.svg)](https://numpy.org/)
 [![Rust](https://img.shields.io/badge/engine-Rust-red.svg)](https://www.rust-lang.org/)
 [![Docs](https://img.shields.io/readthedocs/natal-core?label=docs)](https://natal-core.readthedocs.io/en/latest/)
-[![License](https://img.shields.io/badge/license-MIT-lightgrey.svg)](https://github.com/jyzhu-pointless/natal-core/blob/main/LICENSE)
+[![License](https://img.shields.io/badge/license-MIT-lightgrey.svg)](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/LICENSE)
 
-![NATAL logo](https://raw.githubusercontent.com/jyzhu-pointless/natal-core/main/natal-brand.svg)
+![NATAL logo](https://raw.githubusercontent.com/jyzhu-pointless/natal-python-legacy/main/natal-brand.svg)
 
-**NATAL Core** is a high-performance forward-time population genetics simulation engine with configurable species lifecycles. Rather than tracking individuals one by one, it adopts a **numerical aggregation** approach: individuals are grouped by age, sex, and genotype, their dynamics computed mathematically, and randomness introduced through probability distributions — avoiding the overhead of per-individual iteration. It supports age-structured and discrete-generation populations, sperm storage, genetic presets, hook-based interventions, and a Rust-native computation core as its only execution engine. NATAL Core is especially suited for **modeling gene drive systems in insect populations**, but its flexible architecture also makes it applicable to a wide range of population genetics scenarios.
+> **Legacy notice.** This documentation covers the legacy Python implementation
+> formerly released as **NATAL Core**. The GitHub repository is now
+> `natal-python-legacy`; the existing PyPI distribution (`pip install natal-core`)
+> and ReadTheDocs site keep the `natal-core` name so existing installs and links
+> continue to work. Active development has moved to the Rust rewrite (currently
+> maintained as `natal-rust-first`), which will take over the `natal-core` name.
+> The Python import name remains `natal`.
 
-NATAL Core is part of the NATAL project. The full project also includes **NATAL Inferencer**, a toolkit for inferring population genetics model parameters based on NATAL Core.
+**NATAL Python Legacy** is a high-performance forward-time population genetics simulation engine with configurable species lifecycles. Rather than tracking individuals one by one, it adopts a **numerical aggregation** approach: individuals are grouped by age, sex, and genotype, their dynamics computed mathematically, and randomness introduced through probability distributions — avoiding the overhead of per-individual iteration. It supports age-structured and discrete-generation populations, sperm storage, genetic presets, hook-based interventions, and a Rust-native computation core as its only execution engine. NATAL Python Legacy is especially suited for **modeling gene drive systems in insect populations**, but its flexible architecture also makes it applicable to a wide range of population genetics scenarios.
+
+NATAL Python Legacy is part of the NATAL project. The full project also includes **NATAL Inferencer**, a toolkit for inferring population genetics model parameters based on NATAL Python Legacy.
 
 ## Choose a reading route
 
@@ -62,7 +70,7 @@ Windows:
 conda activate natal-env     # conda
 ```
 
-### 3. Install NATAL Core
+### 3. Install NATAL Python Legacy
 
 ```bash
 uv pip install natal-core
@@ -133,7 +141,7 @@ pop = (nt.DiscreteGenerationPopulation
 launch_vue(pop)
 ```
 
-For more ready-to-run examples, see the [demos](https://github.com/jyzhu-pointless/natal-core/tree/main/demos) directory in the GitHub repository.
+For more ready-to-run examples, see the [demos](https://github.com/jyzhu-pointless/natal-python-legacy/tree/main/demos) directory in the GitHub repository.
 
 ## Documentation Index
 
@@ -141,13 +149,13 @@ It is recommended to start with Part 1 to get up to speed, then use Part 2 as a 
 
 ### Part 1: Quick Start
 
-> This section introduces the basic concepts and usage of NATAL Core, helping you get started quickly.
+> This section introduces the basic concepts and usage of NATAL Python Legacy, helping you get started quickly.
 
 1. [Quick Start: NATAL in 15 Minutes](1_quickstart.md)
 
 ### Part 2: Practical Components
 
-> This section introduces the main components of NATAL Core, which are the primary features used in daily work.
+> This section introduces the main components of NATAL Python Legacy, which are the primary features used in daily work.
 
 2. [Genetic Structures and Entities](2_genetics.md)
 3. [Population Initialization](2_population_initialization.md)
@@ -159,7 +167,7 @@ It is recommended to start with Part 1 to get up to speed, then use Part 2 as a 
 
 ### Part 3: Advanced Guide
 
-> This section introduces advanced features of NATAL Core, including spatial simulation and more custom configuration.
+> This section introduces advanced features of NATAL Python Legacy, including spatial simulation and more custom configuration.
 
 9. [Spatial Simulation Guide](3_spatial_simulation.md)
 10. [Runtime Parameter Modification](3_runtime_modification.md)
@@ -169,7 +177,7 @@ It is recommended to start with Part 1 to get up to speed, then use Part 2 as a 
 
 ### Part 4: Internal Implementation
 
-> This section introduces the underlying implementation mechanisms of NATAL Core that are not directly user-facing, helping you understand how NATAL Core works internally.
+> This section introduces the underlying implementation mechanisms of NATAL Python Legacy that are not directly user-facing, helping you understand how NATAL Python Legacy works internally.
 
 
 14. [IndexRegistry Indexing Mechanism](4_index_registry.md)
@@ -253,8 +261,11 @@ GitHub-hosted runners or PyPI permissions.
 
 ## Links
 
-- GitHub Repository: https://github.com/jyzhu-pointless/natal-core
+- Documentation (English): https://natal-core.readthedocs.io/en/latest/
+- 文档 (中文): https://natal-core.readthedocs.io/zh-cn/latest/
+- GitHub Repository: https://github.com/jyzhu-pointless/natal-python-legacy
 - PyPI Package: https://pypi.org/project/natal-core/
+- Rust rewrite (currently `natal-rust-first`, to take over the `natal-core` name)
 
 ## License
 

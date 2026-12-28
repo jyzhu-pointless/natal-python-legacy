@@ -1,4 +1,4 @@
-"""Shared pytest fixtures and configuration for the natal-core test suite."""
+"""Shared pytest fixtures and configuration for the natal-python-legacy test suite."""
 
 import pytest  # type: ignore
 

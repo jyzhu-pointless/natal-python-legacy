@@ -68,12 +68,12 @@ flowchart LR
 
 | 实现入口 | 本章对应职责 |
 | --- | --- |
-| [spatial/migration.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/spatial/migration.py)：`fold_migration_csr()`、`MigrationCSR` | 邻接/核折叠成 CSR 与率列规则 |
-| [spatial/topology.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/spatial/topology.py) | 网格拓扑、环绕与坐标归一化 |
-| [kernels/spatial.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/spatial.rs)：`migrate_csr_deterministic()`、`migrate_csr_stochastic*()` | 迁移内核：外迁、分配、留存 |
-| [backends/rust/rust_backend.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/backends/rust/rust_backend.py)：`rust_migrate_csr_deterministic()` | Python 侧调用入口 |
-| [spatial/population.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/spatial/population.py)：`migration_row()`、`migration_csr` | 运行期查看结构 |
+| [spatial/migration.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/spatial/migration.py)：`fold_migration_csr()`、`MigrationCSR` | 邻接/核折叠成 CSR 与率列规则 |
+| [spatial/topology.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/spatial/topology.py) | 网格拓扑、环绕与坐标归一化 |
+| [kernels/spatial.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/spatial.rs)：`migrate_csr_deterministic()`、`migrate_csr_stochastic*()` | 迁移内核：外迁、分配、留存 |
+| [backends/rust/rust_backend.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/backends/rust/rust_backend.py)：`rust_migrate_csr_deterministic()` | Python 侧调用入口 |
+| [spatial/population.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/spatial/population.py)：`migration_row()`、`migration_csr` | 运行期查看结构 |
 
-本章的率列形状与"标量只作用于成体"、CSR 行归一化、孤立 deme、总量守恒与 deme 总量重分配均由同一组输入核验。既有测试中，[test_spatial_migration_conservation.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_spatial_migration_conservation.py) 与 [test_spatial_population_run.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_spatial_population_run.py) 保护迁移守恒与空间运行的既有行为。
+本章的率列形状与"标量只作用于成体"、CSR 行归一化、孤立 deme、总量守恒与 deme 总量重分配均由同一组输入核验。既有测试中，[test_spatial_migration_conservation.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_spatial_migration_conservation.py) 与 [test_spatial_population_run.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_spatial_population_run.py) 保护迁移守恒与空间运行的既有行为。
 
 下一步阅读后续的《观测如何从状态生成结果》一章。

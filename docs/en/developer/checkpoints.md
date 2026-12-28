@@ -70,11 +70,11 @@ That is the natural consequence of the runtime layout not following checkpoints:
 
 | Entry point | Responsibility in this chapter |
 | --- | --- |
-| [population/base.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/population/base.py): `restore_checkpoint()`, `export_state()` | The restore entry point, state export, timeline truncation |
-| [population/discrete_generation.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/population/discrete_generation.py): `import_state()` | State import and timeline reset |
-| [backends/rust/rust_backend.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/backends/rust/rust_backend.py): `restore_from_checkpoint()`, `retain_checkpoints_from()`, `truncate_checkpoints()` | The native checkpoint channel |
-| [rust/src/sessions/discrete_generation.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/sessions/discrete_generation.rs) | What a checkpoint holds: state, ecology, RNG, execution status |
+| [population/base.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/population/base.py): `restore_checkpoint()`, `export_state()` | The restore entry point, state export, timeline truncation |
+| [population/discrete_generation.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/population/discrete_generation.py): `import_state()` | State import and timeline reset |
+| [backends/rust/rust_backend.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/backends/rust/rust_backend.py): `restore_from_checkpoint()`, `retain_checkpoints_from()`, `truncate_checkpoints()` | The native checkpoint channel |
+| [rust/src/sessions/discrete_generation.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/sessions/discrete_generation.rs) | What a checkpoint holds: state, ecology, RNG, execution status |
 
-Exact-tick restoration, history truncation, the parameter rollback, the continuing RNG, the cleared timeline on import, and the untouched genetic tables were all verified from one set of inputs. Among the existing tests, [test_run_state_and_recording_lifecycle.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_run_state_and_recording_lifecycle.py) and [test_native_session_contracts.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_native_session_contracts.py) protect the checkpoint and restore paths.
+Exact-tick restoration, history truncation, the parameter rollback, the continuing RNG, the cleared timeline on import, and the untouched genetic tables were all verified from one set of inputs. Among the existing tests, [test_run_state_and_recording_lifecycle.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_run_state_and_recording_lifecycle.py) and [test_native_session_contracts.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_native_session_contracts.py) protect the checkpoint and restore paths.
 
 Next comes the later chapter *From a development need to an acceptable change*.

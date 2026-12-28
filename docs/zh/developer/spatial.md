@@ -76,11 +76,11 @@ flowchart TD
 
 | 实现入口 | 本章对应职责 |
 | --- | --- |
-| [spatial/builder.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/spatial/builder.py) | 链式声明、`batch_setting` 异构配置与构建 |
-| [spatial/population.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/spatial/population.py)：`DemeSlice` | deme 切片的对齐读取面与局部写入面 |
-| [rust_backend.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/backends/rust/rust_backend.py)：`ecology_columns_from_drafts()`、`genetics_variant_bank()` | 生态列与遗传变体的组织 |
-| [sessions/spatial.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/sessions/spatial.rs) | 堆叠会话与调度 |
+| [spatial/builder.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/spatial/builder.py) | 链式声明、`batch_setting` 异构配置与构建 |
+| [spatial/population.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/spatial/population.py)：`DemeSlice` | deme 切片的对齐读取面与局部写入面 |
+| [rust_backend.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/backends/rust/rust_backend.py)：`ecology_columns_from_drafts()`、`genetics_variant_bank()` | 生态列与遗传变体的组织 |
+| [sessions/spatial.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/sessions/spatial.rs) | 堆叠会话与调度 |
 
-本章的堆叠形状、逐 deme 生态写入、遗传分叉、deme 无 `run`、以及零迁移下同构 deme 的对称演化均由同一组输入核验。既有测试中，[test_spatial_publication.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_spatial_publication.py) 与 [test_hook_transaction_contract.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_hook_transaction_contract.py) 保护共同发布、变体关系与 deme 执行限制。
+本章的堆叠形状、逐 deme 生态写入、遗传分叉、deme 无 `run`、以及零迁移下同构 deme 的对称演化均由同一组输入核验。既有测试中，[test_spatial_publication.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_spatial_publication.py) 与 [test_hook_transaction_contract.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_hook_transaction_contract.py) 保护共同发布、变体关系与 deme 执行限制。
 
 下一步阅读[空间生命周期与迁移算法](migration.md)。

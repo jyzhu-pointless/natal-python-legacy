@@ -13,7 +13,7 @@ The chapter follows the plain discrete-generation path; age-structured and fused
 | Native session | `DiscreteGenerationSession` | owns state, tick, RNG, execution status, and parameters |
 | Kernels | `run_tick()` and the stage functions | per-tick computation |
 
-[DiscreteGenerationPopulation.run()](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/population/discrete_generation.py) checks three guards in order (re-entrancy, failed, finished), resolves the record interval, and calls the backend; `run_tick()` is simply "run with a step count of one" using the population's configured interval. Batch runs loop inside Rust and **never hand the full state back to Python between stages**.
+[DiscreteGenerationPopulation.run()](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/population/discrete_generation.py) checks three guards in order (re-entrancy, failed, finished), resolves the record interval, and calls the backend; `run_tick()` is simply "run with a step count of one" using the population's configured interval. Batch runs loop inside Rust and **never hand the full state back to Python between stages**.
 
 ## The stages of one tick
 
@@ -64,7 +64,7 @@ stateDiagram-v2
     Failed --> Ready: restore a checkpoint or reset
 ```
 
-The native status has exactly four values: `Ready`, `Running`, `Stopped`, and `Failed` from [ExecutionStatus](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/sessions/status.rs). `begin()` only allows Ready → Running, and a refused call **does not modify the status**, so the caller can inspect it.
+The native status has exactly four values: `Ready`, `Running`, `Stopped`, and `Failed` from [ExecutionStatus](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/sessions/status.rs). `begin()` only allows Ready → Running, and a refused call **does not modify the status**, so the caller can inspect it.
 
 Verified transitions (`execution_state()` returns `(status name, phase cursor)`):
 
@@ -115,12 +115,12 @@ Hooks are declared at build time only: the population object has no registration
 
 | Entry point | Responsibility in this chapter |
 | --- | --- |
-| [population/discrete_generation.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/population/discrete_generation.py): `run()`, `run_tick()` | Guards, record interval, batch entry |
-| [backends/rust/rust_backend.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/backends/rust/rust_backend.py): `RustDiscreteLifecycleBackend` | Session creation and call adaptation |
-| [sessions/discrete_generation.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/sessions/discrete_generation.rs): `run_inner()`, `execution_state()` | Batch loop, status transitions, phase cursor |
-| [kernels/discrete_generation.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/discrete_generation.rs): `run_tick()` | Stage order and boundary commits |
-| [sessions/status.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/sessions/status.rs) | The four states and the `begin()` guard |
+| [population/discrete_generation.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/population/discrete_generation.py): `run()`, `run_tick()` | Guards, record interval, batch entry |
+| [backends/rust/rust_backend.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/backends/rust/rust_backend.py): `RustDiscreteLifecycleBackend` | Session creation and call adaptation |
+| [sessions/discrete_generation.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/sessions/discrete_generation.rs): `run_inner()`, `execution_state()` | Batch loop, status transitions, phase cursor |
+| [kernels/discrete_generation.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/discrete_generation.rs): `run_tick()` | Stage order and boundary commits |
+| [sessions/status.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/sessions/status.rs) | The four states and the `begin()` guard |
 
-The stage count, clock behaviour, five status transitions, three stop positions, guard messages, and record intervals were all verified from one set of inputs. Among the existing tests, [test_rust_discrete_lifecycle.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_rust_discrete_lifecycle.py) and [test_run_state_and_recording_lifecycle.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_run_state_and_recording_lifecycle.py) protect the discrete lifecycle and run state.
+The stage count, clock behaviour, five status transitions, three stop positions, guard messages, and record intervals were all verified from one set of inputs. Among the existing tests, [test_rust_discrete_lifecycle.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_rust_discrete_lifecycle.py) and [test_run_state_and_recording_lifecycle.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_run_state_and_recording_lifecycle.py) protect the discrete lifecycle and run state.
 
 Next, read [How survival and generation replacement are calculated](survival.md) to open up what happens between `early` and `late`.

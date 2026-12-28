@@ -185,15 +185,15 @@ Builder 在建立会话后完成记录计划的编译。记录计划依赖最终
 
 | 实现入口 | 本章对应职责 |
 | --- | --- |
-| [PopulationBuilder](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/builder/_base.py)：`_compile_products()`、`_publish_and_build()`、`_build_published()` | 编译、发布、会话及记录初始化 |
-| [build_registry()](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/builder/_registry_builder.py) | 完整物种目录 |
-| [build_discrete_engine_config()](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/model/assembly.py) | 两年龄的内部表示 |
-| [compile_definition()](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/model/definition_compiler.py) | 声明与候选遗传产物 |
-| [plan_projection() / publish_products()](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/model/publication.py) | 可达性与统一换坐标 |
-| [materialize()](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/contracts/materialize.py)、[RustDiscreteLifecycleBackend](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/backends/rust/rust_backend.py) | 跨语言合同与适配 |
-| [DiscreteGenerationSession](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/sessions/discrete_generation.rs) | 原生状态、批量循环与记录 |
-| [compile_recording_plan()](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/output/_recording.py) | 输出布局与名称 |
+| [PopulationBuilder](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/builder/_base.py)：`_compile_products()`、`_publish_and_build()`、`_build_published()` | 编译、发布、会话及记录初始化 |
+| [build_registry()](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/builder/_registry_builder.py) | 完整物种目录 |
+| [build_discrete_engine_config()](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/model/assembly.py) | 两年龄的内部表示 |
+| [compile_definition()](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/model/definition_compiler.py) | 声明与候选遗传产物 |
+| [plan_projection() / publish_products()](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/model/publication.py) | 可达性与统一换坐标 |
+| [materialize()](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/contracts/materialize.py)、[RustDiscreteLifecycleBackend](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/backends/rust/rust_backend.py) | 跨语言合同与适配 |
+| [DiscreteGenerationSession](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/sessions/discrete_generation.rs) | 原生状态、批量循环与记录 |
+| [compile_recording_plan()](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/output/_recording.py) | 输出布局与名称 |
 
-本章的目录、投影、数组形状、early/late 数量、最终 state、默认 observation 和 raw 历史均以同一组输入核验。已有 [publication contracts](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_publication_contracts.py)、[materialize contracts](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_contracts_materialize.py) 和 [recording lifecycle](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_run_state_and_recording_lifecycle.py) 测试分别保护索引、数据隔离及执行记录边界；它们并不代替所有其他模型组合的验证。
+本章的目录、投影、数组形状、early/late 数量、最终 state、默认 observation 和 raw 历史均以同一组输入核验。已有 [publication contracts](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_publication_contracts.py)、[materialize contracts](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_contracts_materialize.py) 和 [recording lifecycle](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_run_state_and_recording_lifecycle.py) 测试分别保护索引、数据隔离及执行记录边界；它们并不代替所有其他模型组合的验证。
 
 下一步阅读[一次繁殖如何计算](reproduction.md)，把本章中“产生 200 个后代”的一格进一步拆开。

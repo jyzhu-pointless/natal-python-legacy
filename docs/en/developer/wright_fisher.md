@@ -75,11 +75,11 @@ Unsuitable cases:
 
 | Entry point | Responsibility in this chapter |
 | --- | --- |
-| [kernels/discrete_generation.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/discrete_generation.rs): `run_wf_tick()` | The fused step: expected offspring, viability, sampling, write-back |
-| [sessions/discrete_generation.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/sessions/discrete_generation.rs) | How the `wf` switch dispatches inside the batch loop |
-| [builder/_base.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/builder/_base.py): `setup(extreme_speed_mode=...)` | Mode declaration and value validation |
-| [kernels/equilibrium.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/equilibrium.rs) | The equilibrium derivation shared with the fused path |
+| [kernels/discrete_generation.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/discrete_generation.rs): `run_wf_tick()` | The fused step: expected offspring, viability, sampling, write-back |
+| [sessions/discrete_generation.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/sessions/discrete_generation.rs) | How the `wf` switch dispatches inside the batch loop |
+| [builder/_base.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/builder/_base.py): `setup(extreme_speed_mode=...)` | Mode declaration and value validation |
+| [kernels/equilibrium.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/equilibrium.rs) | The equilibrium derivation shared with the fused path |
 
-The bit-for-bit agreement of all three modes with the staged path, the `first`/`early`/`late` firing counts, and the declaration-time rejection of an unknown mode were all verified from one set of inputs. Among the existing tests, [test_wf_fallback_independent_contract.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_wf_fallback_independent_contract.py) and [test_publication.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_publication.py) protect the fused path and the publication contract.
+The bit-for-bit agreement of all three modes with the staged path, the `first`/`early`/`late` firing counts, and the declaration-time rejection of an unknown mode were all verified from one set of inputs. Among the existing tests, [test_wf_fallback_independent_contract.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_wf_fallback_independent_contract.py) and [test_publication.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_publication.py) protect the fused path and the publication contract.
 
 Next comes the later chapter *How runtime parameters are read and updated*.

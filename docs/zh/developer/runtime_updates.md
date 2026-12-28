@@ -81,11 +81,11 @@ flowchart LR
 
 | 实现入口 | 本章对应职责 |
 | --- | --- |
-| [population/_params_view.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/population/_params_view.py) | 参数读取面、属性写入与张量通道 |
-| [builder/_runtime.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/builder/_runtime.py)：`RuntimeUpdater` | 域方法入口、候选验证、遗传重编译与提交 |
-| [fitness/_writer.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/fitness/_writer.py) | fitness 写入的选择器解析与写入路径 |
-| [contracts/materialize.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/contracts/materialize.py)：`contract_field_source()` | 只取被请求字段的刷新通道 |
+| [population/_params_view.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/population/_params_view.py) | 参数读取面、属性写入与张量通道 |
+| [builder/_runtime.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/builder/_runtime.py)：`RuntimeUpdater` | 域方法入口、候选验证、遗传重编译与提交 |
+| [fitness/_writer.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/fitness/_writer.py) | fitness 写入的选择器解析与写入路径 |
+| [contracts/materialize.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/contracts/materialize.py)：`contract_field_source()` | 只取被请求字段的刷新通道 |
 
-本章的快照隔离、标量与张量共享状态、域方法写入、custom 往返、参数日志与各类拒绝均由同一组输入核验。既有测试中，[test_runtime_updater_contracts.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_runtime_updater_contracts.py) 与 [test_conversion_refresh_contracts.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_conversion_refresh_contracts.py) 保护运行期更新的既有行为。
+本章的快照隔离、标量与张量共享状态、域方法写入、custom 往返、参数日志与各类拒绝均由同一组输入核验。既有测试中，[test_runtime_updater_contracts.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_runtime_updater_contracts.py) 与 [test_conversion_refresh_contracts.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_conversion_refresh_contracts.py) 保护运行期更新的既有行为。
 
 下一步阅读[Hook 如何编译和调度](hooks.md)。

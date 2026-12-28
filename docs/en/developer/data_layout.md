@@ -13,7 +13,7 @@ Objects are good for comparison and derivation; arrays only understand integers.
 | ZType | diploid genotype × somatic label | `IndexRegistry.register_ztype()` | counts, fitness, M, F, P, observation, history |
 | GType | haploid genotype × gamete label | `IndexRegistry.register_gtype()` | the gamete axes of the M and F tables |
 
-[IndexRegistry](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/registry/index.py) is the single authority for both spaces. It has three invariants:
+[IndexRegistry](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/registry/index.py) is the single authority for both spaces. It has three invariants:
 
 1. **Registration order is the index**: new entries append at the end and existing indices stay stable until compression.
 2. **Mutable before publication, read-only after**: once `mark_published()` runs, any registration raises `RuntimeError: published registry is immutable`, and compression is refused too.
@@ -181,13 +181,13 @@ This is why matching shapes cannot prove that two model layouts are compatible: 
 
 | Entry point | Responsibility in this chapter |
 | --- | --- |
-| [registry/index.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/registry/index.py) | ZType/GType registration, queries, compression, publication locking |
-| [builder/_registry_builder.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/builder/_registry_builder.py) | The construction order of the complete catalog |
-| [data/state.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/data/state.py) | `state_axes()`, `flatten_all()`, flat-row round trips |
-| [contracts/blueprint.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/contracts/blueprint.py): `format_type_name()` | The `@label` format of the name directory |
-| [contracts/materialize.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/contracts/materialize.py) | Field names to draft attributes and shapes |
-| [output/observation.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/output/observation.py) | Observation group labels and axis order |
+| [registry/index.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/registry/index.py) | ZType/GType registration, queries, compression, publication locking |
+| [builder/_registry_builder.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/builder/_registry_builder.py) | The construction order of the complete catalog |
+| [data/state.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/data/state.py) | `state_axes()`, `flatten_all()`, flat-row round trips |
+| [contracts/blueprint.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/contracts/blueprint.py): `format_type_name()` | The `@label` format of the name directory |
+| [contracts/materialize.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/contracts/materialize.py) | Field names to draft attributes and shapes |
+| [output/observation.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/output/observation.py) | Observation group labels and axis order |
 
-The complete catalog, the pre/post-compression indices, the flat offsets (including the values at offsets 5 and 11), the history and observation shapes, and the two same-shape/different-meaning experiments were all verified from one set of inputs. Among the existing tests, [test_index_registry.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_index_registry.py), [test_tick_metrics_index_alignment.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_tick_metrics_index_alignment.py), and [test_observation_age_axis_contract.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_observation_age_axis_contract.py) protect indices, axis alignment, and the observation axis contract.
+The complete catalog, the pre/post-compression indices, the flat offsets (including the values at offsets 5 and 11), the history and observation shapes, and the two same-shape/different-meaning experiments were all verified from one set of inputs. Among the existing tests, [test_index_registry.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_index_registry.py), [test_tick_metrics_index_alignment.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_tick_metrics_index_alignment.py), and [test_observation_age_axis_contract.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_observation_age_axis_contract.py) protect indices, axis alignment, and the observation axis contract.
 
 Next, read [From declaration to compiled products](model.md) to see how this catalog is generated from a declaration and renumbered at publication.

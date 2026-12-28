@@ -13,7 +13,7 @@
 | ZType | 二倍体基因型 × 体细胞标签 | `IndexRegistry.register_ztype()` | 个体数量、fitness、M、F、P、观测、历史 |
 | GType | 单倍体基因型 × 配子标签 | `IndexRegistry.register_gtype()` | 遗传表 M、F 的配子轴 |
 
-[IndexRegistry](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/registry/index.py) 是这两个空间的唯一权威。它有三条不变量：
+[IndexRegistry](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/registry/index.py) 是这两个空间的唯一权威。它有三条不变量：
 
 1. **注册顺序就是索引**：新条目追加在末尾，历史索引在压缩前保持不变。
 2. **发布前可变、发布后只读**：`mark_published()` 之后任何注册都报 `RuntimeError: published registry is immutable`，压缩也不再允许。
@@ -181,13 +181,13 @@ offset(1 + (sex * n_ages + age) * n_ztypes + z)  = 该格的个体数量
 
 | 实现入口 | 本章对应职责 |
 | --- | --- |
-| [registry/index.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/registry/index.py) | ZType/GType 注册、查询、压缩与发布锁定 |
-| [builder/_registry_builder.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/builder/_registry_builder.py) | 完整目录的构建顺序 |
-| [data/state.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/data/state.py) | `state_axes()`、`flatten_all()`、扁平行往返 |
-| [contracts/blueprint.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/contracts/blueprint.py)：`format_type_name()` | 名称目录的 `@标签` 格式 |
-| [contracts/materialize.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/contracts/materialize.py) | 字段名到草稿字段与形状的对应 |
-| [output/observation.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/output/observation.py) | 观测组标签与轴的顺序 |
+| [registry/index.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/registry/index.py) | ZType/GType 注册、查询、压缩与发布锁定 |
+| [builder/_registry_builder.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/builder/_registry_builder.py) | 完整目录的构建顺序 |
+| [data/state.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/data/state.py) | `state_axes()`、`flatten_all()`、扁平行往返 |
+| [contracts/blueprint.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/contracts/blueprint.py)：`format_type_name()` | 名称目录的 `@标签` 格式 |
+| [contracts/materialize.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/contracts/materialize.py) | 字段名到草稿字段与形状的对应 |
+| [output/observation.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/output/observation.py) | 观测组标签与轴的顺序 |
 
-本章的完整目录、压缩前后索引、扁平偏移（含偏移 5 与 11 的值）、历史与观测的形状、两个同形不同义的对照实验，都由同一组输入核验。既有测试中，[test_index_registry.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_index_registry.py)、[test_tick_metrics_index_alignment.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_tick_metrics_index_alignment.py) 与 [test_observation_age_axis_contract.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_observation_age_axis_contract.py) 保护索引、轴对齐与观测轴合同。
+本章的完整目录、压缩前后索引、扁平偏移（含偏移 5 与 11 的值）、历史与观测的形状、两个同形不同义的对照实验，都由同一组输入核验。既有测试中，[test_index_registry.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_index_registry.py)、[test_tick_metrics_index_alignment.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_tick_metrics_index_alignment.py) 与 [test_observation_age_axis_contract.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_observation_age_axis_contract.py) 保护索引、轴对齐与观测轴合同。
 
 下一步阅读[从声明到编译产物](model.md)，看这份目录是如何从声明中生成候选取值并在发布时被重排的。

@@ -75,11 +75,11 @@ flowchart TD
 
 | 实现入口 | 本章对应职责 |
 | --- | --- |
-| [kernels/discrete_generation.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/discrete_generation.rs)：`run_wf_tick()` | 融合一步：期望后代、可行性、抽样与写回 |
-| [sessions/discrete_generation.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/sessions/discrete_generation.rs) | `wf` 开关在批量循环中的分派 |
-| [builder/_base.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/builder/_base.py)：`setup(extreme_speed_mode=...)` | 模式声明与取值校验 |
-| [kernels/equilibrium.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/equilibrium.rs) | 融合路径共用的平衡量推导 |
+| [kernels/discrete_generation.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/discrete_generation.rs)：`run_wf_tick()` | 融合一步：期望后代、可行性、抽样与写回 |
+| [sessions/discrete_generation.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/sessions/discrete_generation.rs) | `wf` 开关在批量循环中的分派 |
+| [builder/_base.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/builder/_base.py)：`setup(extreme_speed_mode=...)` | 模式声明与取值校验 |
+| [kernels/equilibrium.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/equilibrium.rs) | 融合路径共用的平衡量推导 |
 
-本章的三种模式与分阶段路径逐位一致、`first`/`early`/`late` 的触发计数对照、以及非法模式的声明期报错均由同一组输入核验。既有测试中，[test_wf_fallback_independent_contract.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_wf_fallback_independent_contract.py) 与 [test_publication.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_publication.py) 保护融合路径与发布合同的既有行为。
+本章的三种模式与分阶段路径逐位一致、`first`/`early`/`late` 的触发计数对照、以及非法模式的声明期报错均由同一组输入核验。既有测试中，[test_wf_fallback_independent_contract.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_wf_fallback_independent_contract.py) 与 [test_publication.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_publication.py) 保护融合路径与发布合同的既有行为。
 
 下一步阅读后续的《运行参数如何读取和更新》一章。

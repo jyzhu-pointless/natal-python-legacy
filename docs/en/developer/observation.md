@@ -68,11 +68,11 @@ Both share the same grouping rules but **not the same source**: raw history keep
 
 | Entry point | Responsibility in this chapter |
 | --- | --- |
-| [output/observation.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/output/observation.py): `Observation`, `build_mask_from_selectors()` | Grouping, masks, projection |
-| [output/_recording.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/output/_recording.py): `compile_recording_plan()` | How masks enter the recording plan |
-| [patterns/individual_selector.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/patterns/individual_selector.py) | How a group is defined, and unions |
-| [rust/src/output/observation.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/output/observation.rs) | The native projection |
+| [output/observation.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/output/observation.py): `Observation`, `build_mask_from_selectors()` | Grouping, masks, projection |
+| [output/_recording.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/output/_recording.py): `compile_recording_plan()` | How masks enter the recording plan |
+| [patterns/individual_selector.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/patterns/individual_selector.py) | How a group is defined, and unions |
+| [rust/src/output/observation.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/output/observation.rs) | The native projection |
 
-The identity projection, an aggregate group, `collapse_age`, and the name directory were all verified from one set of inputs. Among the existing tests, [test_observation_age_axis_contract.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_observation_age_axis_contract.py) and [test_spatial_observation_phase6.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_spatial_observation_phase6.py) protect the observation axis contract.
+The identity projection, an aggregate group, `collapse_age`, and the name directory were all verified from one set of inputs. Among the existing tests, [test_observation_age_axis_contract.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_observation_age_axis_contract.py) and [test_spatial_observation_phase6.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_spatial_observation_phase6.py) protect the observation axis contract.
 
 Next, read [History recording and the parameter timeline](history.md).

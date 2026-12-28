@@ -242,11 +242,11 @@ O_k=\sum_i\sum_j E_{ij}P_{ijk}.
 
 ## 实现与验证入口
 
-- [genetics/matrices.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/genetics/matrices.py)：`recompute_offspring_tensor()` 与跨语言数组规范化。
-- [kernels/offspring.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/offspring.rs)：P 的循环、偏移与累加顺序。
-- [kernels/discrete_generation.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/discrete_generation.rs)：`compute_mating_probability()`、`mate_discrete()`、`fertilize_discrete()`、`reproduction()`；继续向下可见 survival 和 aging。
-- [kernels/rng.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/rng.rs)：抽样、取整和概率边界；[kernels/age_structured.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/age_structured.rs)：长期精子存储路径。
-- [test_offspring_single_derivation.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_offspring_single_derivation.py)、[test_offspring_alignment.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_offspring_alignment.py)：派生与坐标一致性。
-- [test_rust_discrete_lifecycle.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_rust_discrete_lifecycle.py)、[Rust RNG 单元测试](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/tests/unit/kernels/rng.rs)：离散执行与随机函数的既有验证入口；它们不意味着上表每个随机变体已被穷尽。
+- [genetics/matrices.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/genetics/matrices.py)：`recompute_offspring_tensor()` 与跨语言数组规范化。
+- [kernels/offspring.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/offspring.rs)：P 的循环、偏移与累加顺序。
+- [kernels/discrete_generation.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/discrete_generation.rs)：`compute_mating_probability()`、`mate_discrete()`、`fertilize_discrete()`、`reproduction()`；继续向下可见 survival 和 aging。
+- [kernels/rng.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/rng.rs)：抽样、取整和概率边界；[kernels/age_structured.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/age_structured.rs)：长期精子存储路径。
+- [test_offspring_single_derivation.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_offspring_single_derivation.py)、[test_offspring_alignment.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_offspring_alignment.py)：派生与坐标一致性。
+- [test_rust_discrete_lifecycle.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_rust_discrete_lifecycle.py)、[Rust RNG 单元测试](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/tests/unit/kernels/rng.rs)：离散执行与随机函数的既有验证入口；它们不意味着上表每个随机变体已被穷尽。
 
 本章的中性遗传、交配率对照、遗传损失、分性别合子 fitness、密度调节前后损失和零亲本边界均做了针对性数值核验。范围是文中的具体算例与当前实现，不是新增科学模型，也不是对所有随机分布的重新认证。
