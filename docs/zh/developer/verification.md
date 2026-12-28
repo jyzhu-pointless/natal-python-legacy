@@ -1,6 +1,6 @@
 # 如何验证数值、状态与跨语言行为
 
-[上一章](development.md)讲怎么把需求变成改动；这一章讲怎么证明改动是对的：预期值从哪里来、什么样的证据才算证据、"实现正确"与"某次运行看起来对"有何区别。质量规范（覆盖率、门禁命令、风险分类）以仓库 [quality_checks_spec.md](https://github.com/jyzhu-pointless/natal-core/blob/main/quality_checks_spec.md) 为准，本章只说方法。
+[上一章](development.md)讲怎么把需求变成改动；这一章讲怎么证明改动是对的：预期值从哪里来、什么样的证据才算证据、"实现正确"与"某次运行看起来对"有何区别。质量规范（覆盖率、门禁命令、风险分类）以仓库 [quality_checks_spec.md](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/quality_checks_spec.md) 为准，本章只说方法。
 
 ## 预期值的四种来源
 

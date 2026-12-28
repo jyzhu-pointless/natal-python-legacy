@@ -47,10 +47,10 @@ function setLanguage(next) {
   for (const link of document.querySelectorAll('[data-docs]')) {
     link.href = `https://natal-core.readthedocs.io/${language === 'en' ? 'en' : 'zh-cn'}/latest/`;
   }
-  document.title = language === 'en' ? 'NATAL Core — Population genetics through aggregation' : 'NATAL Core — 种群遗传，聚合计算';
+  document.title = language === 'en' ? 'NATAL Python Legacy — Population genetics through aggregation' : 'NATAL Python Legacy — 种群遗传，聚合计算';
   document.querySelector('meta[name="description"]').content = language === 'en'
-    ? 'A population genetics framework built on aggregation. Model in Python. Compute in Rust.'
-    : 'NATAL Core：基于聚合计算的种群遗传模拟框架。Python 建模，Rust 计算。';
+    ? 'NATAL Python Legacy: the legacy Python implementation of NATAL Core, a population genetics framework built on aggregation. Model in Python. Compute in Rust.'
+    : 'NATAL Python Legacy：原 NATAL Core 的旧版 Python 实现，基于聚合计算的种群遗传模拟框架。Python 建模，Rust 计算。';
   document.querySelector('.copy').setAttribute('aria-label', language === 'en' ? 'Copy installation command' : '复制安装命令');
   document.dispatchEvent(new Event('site-language-change'));
   try { localStorage.setItem('natal-site-language', language); } catch { /* Optional preference persistence. */ }
@@ -69,7 +69,7 @@ async function loadLatestRelease() {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 8000);
   try {
-    const response = await fetch('https://api.github.com/repos/jyzhu-pointless/natal-core/releases/latest', {
+    const response = await fetch('https://api.github.com/repos/jyzhu-pointless/natal-python-legacy/releases/latest', {
       headers: {Accept: 'application/vnd.github+json'},
       cache: 'no-cache',
       signal: controller.signal,
@@ -78,7 +78,7 @@ async function loadLatestRelease() {
     const release = await response.json();
     if (release.draft || release.prerelease || typeof release.tag_name !== 'string' || !release.tag_name.trim()) return;
     latestReleaseTag = release.tag_name.trim();
-    versionLink.href = `https://github.com/jyzhu-pointless/natal-core/releases/tag/${encodeURIComponent(latestReleaseTag)}`;
+    versionLink.href = `https://github.com/jyzhu-pointless/natal-python-legacy/releases/tag/${encodeURIComponent(latestReleaseTag)}`;
     renderReleaseVersion();
   } catch {
     // Keep the latest-release link usable when offline or rate limited.

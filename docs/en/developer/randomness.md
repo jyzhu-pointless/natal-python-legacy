@@ -69,11 +69,11 @@ The last row is how statistical equivalence is checked: **never validate a deter
 
 | Entry point | Responsibility in this chapter |
 | --- | --- |
-| [kernels/rng.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/rng.rs) | `SessionRng`, `stream_seed()`, binomial/Poisson/multinomial and their continuous forms |
-| [kernels/discrete_generation.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/discrete_generation.rs) | Sampling calls in each lifecycle stage |
-| [hooks/tick_context.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/hooks/tick_context.py): `ctx.rng` | The controlled sampler inside callbacks |
-| [population/discrete_generation.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/population/discrete_generation.py): `reset()` | Reseeding and trajectory replay |
+| [kernels/rng.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/rng.rs) | `SessionRng`, `stream_seed()`, binomial/Poisson/multinomial and their continuous forms |
+| [kernels/discrete_generation.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/discrete_generation.rs) | Sampling calls in each lifecycle stage |
+| [hooks/tick_context.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/hooks/tick_context.py): `ctx.rng` | The controlled sampler inside callbacks |
+| [population/discrete_generation.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/population/discrete_generation.py): `reset()` | Reseeding and trajectory replay |
 
-Same-seed identity, the different-seed divergence, reset replay, integrality, and the 60-seed mean were all verified from one set of inputs. Among the existing tests, [test_session_state_ownership.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_session_state_ownership.py) and [test_spatial_session_ownership.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_spatial_session_ownership.py) protect session state, seeding, and segmented runs.
+Same-seed identity, the different-seed divergence, reset replay, integrality, and the 60-seed mean were all verified from one set of inputs. Among the existing tests, [test_session_state_ownership.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_session_state_ownership.py) and [test_spatial_session_ownership.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_spatial_session_ownership.py) protect session state, seeding, and segmented runs.
 
 Next, read [The fused Wright-Fisher execution path](wright_fisher.md).

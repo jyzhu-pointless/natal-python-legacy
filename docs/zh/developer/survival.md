@@ -76,12 +76,12 @@ flowchart TD
 
 | 实现入口 | 本章对应职责 |
 | --- | --- |
-| [kernels/discrete_generation.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/discrete_generation.rs)：`survival()`、`aging()` | 阶段顺序、age-0 乘算与世代替换 |
+| [kernels/discrete_generation.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/discrete_generation.rs)：`survival()`、`aging()` | 阶段顺序、age-0 乘算与世代替换 |
 | 同上：`scaling_factor()`、`recruit_juveniles()` | 密度缩放与重抽样 |
-| [kernels/density_regulation.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/density_regulation.rs) | 各生长模式的曲线 |
-| [population/discrete_generation.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/population/discrete_generation.py)：`survival()` 声明入口 | 用户侧参数（年龄-0 生存率等） |
-| [kernels/rng.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/rng.rs) | 二项与多项抽样 |
+| [kernels/density_regulation.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/density_regulation.rs) | 各生长模式的曲线 |
+| [population/discrete_generation.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/population/discrete_generation.py)：`survival()` 声明入口 | 用户侧参数（年龄-0 生存率等） |
+| [kernels/rng.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/rng.rs) | 二项与多项抽样 |
 
-本章的 `early`/`late`/aging 三个边界数量、viability 乘法、密度调节顺序（200 → 100 → 50）与随机路径的整数性均由同一组输入核验。既有测试中，[test_rust_discrete_lifecycle.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_rust_discrete_lifecycle.py) 、[test_discrete_population.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_discrete_population.py) 与 [test_frozen_lifecycle_rules.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_frozen_lifecycle_rules.py) 保护离散阶段的既有行为。
+本章的 `early`/`late`/aging 三个边界数量、viability 乘法、密度调节顺序（200 → 100 → 50）与随机路径的整数性均由同一组输入核验。既有测试中，[test_rust_discrete_lifecycle.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_rust_discrete_lifecycle.py) 、[test_discrete_population.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_discrete_population.py) 与 [test_frozen_lifecycle_rules.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_frozen_lifecycle_rules.py) 保护离散阶段的既有行为。
 
 下一步阅读后续的《年龄结构与长期精子存储》一章，看四年龄槽的模型如何把"世代重叠"表达出来。

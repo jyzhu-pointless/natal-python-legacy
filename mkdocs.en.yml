@@ -1,4 +1,4 @@
-site_name: NATAL Core Documentation
+site_name: NATAL Python Legacy Documentation
 site_description: Numerical Aggregation Toolkit for Analysis of Lifecycles
 site_author: Jinyu Zhu
 
@@ -7,8 +7,8 @@ docs_dir: docs/en
 hooks:
   - docs/hooks.py
 
-repo_url: https://github.com/jyzhu-pointless/natal-core
-repo_name: jyzhu-pointless/natal-core
+repo_url: https://github.com/jyzhu-pointless/natal-python-legacy
+repo_name: jyzhu-pointless/natal-python-legacy
 
 watch:
   - src/

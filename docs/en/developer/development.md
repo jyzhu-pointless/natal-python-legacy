@@ -2,7 +2,7 @@
 
 The previous chapters explained the mechanisms. This one assembles them into a way of working: how to clarify a request, how to locate the affected area, how to compare proposals, and what evidence to deliver. One judgement standard runs through all of it: **which copy becomes the authority after the change, and what evidence separates a correct implementation from a wrong one**.
 
-Quality gates, risk classification, and approval flow live in the repository's [AGENTS.md](https://github.com/jyzhu-pointless/natal-core/blob/main/AGENTS.md) and [quality_checks_spec.md](https://github.com/jyzhu-pointless/natal-core/blob/main/quality_checks_spec.md); this chapter does not duplicate them.
+Quality gates, risk classification, and approval flow live in the repository's [AGENTS.md](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/AGENTS.md) and [quality_checks_spec.md](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/quality_checks_spec.md); this chapter does not duplicate them.
 
 ## Separate three kinds of change first
 
@@ -105,6 +105,6 @@ The concrete practices for numeric and state verification are in [how to verify 
 - Update diagrams with the text: when a flow, ownership, or stage changes, the arrows change too.
 - Watch the pipe character in genotype tables: inside backticks write `A|a` plainly (do not escape it — the escape would show a stray backslash on the page); outside backticks, escape the pipe instead, or the row splits into an extra column. Both behaviours were measured on this site.
 
-The browser interface has its own code at [the repository-root ui/](https://github.com/jyzhu-pointless/natal-core/tree/main/ui), with the Python service entry at [frontend/webui/](https://github.com/jyzhu-pointless/natal-core/tree/main/src/natal/frontend/webui). The core simulation guide ends here; interface work continues into the data path from session through serialisation and REST/WebSocket protocols to the display components.
+The browser interface has its own code at [the repository-root ui/](https://github.com/jyzhu-pointless/natal-python-legacy/tree/main/ui), with the Python service entry at [frontend/webui/](https://github.com/jyzhu-pointless/natal-python-legacy/tree/main/src/natal/frontend/webui). The core simulation guide ends here; interface work continues into the data path from session through serialisation and REST/WebSocket protocols to the display components.
 
 Next, read [how to verify numerical, state, and cross-language behaviour](verification.md), or return to the [reading route](index.md) to pick another entry point.

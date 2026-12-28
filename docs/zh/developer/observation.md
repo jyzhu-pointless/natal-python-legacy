@@ -68,11 +68,11 @@ flowchart LR
 
 | 实现入口 | 本章对应职责 |
 | --- | --- |
-| [output/observation.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/output/observation.py)：`Observation`、`build_mask_from_selectors()` | 分组、掩码与投影 |
-| [output/_recording.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/output/_recording.py)：`compile_recording_plan()` | 掩码如何进入记录计划 |
-| [patterns/individual_selector.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/patterns/individual_selector.py) | 分组的定义方式与并集 |
-| [rust/src/output/observation.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/output/observation.rs) | 原生侧投影 |
+| [output/observation.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/output/observation.py)：`Observation`、`build_mask_from_selectors()` | 分组、掩码与投影 |
+| [output/_recording.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/output/_recording.py)：`compile_recording_plan()` | 掩码如何进入记录计划 |
+| [patterns/individual_selector.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/patterns/individual_selector.py) | 分组的定义方式与并集 |
+| [rust/src/output/observation.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/output/observation.rs) | 原生侧投影 |
 
-本章的 identity 投影、聚合组、`collapse_age` 与名称目录均由同一组输入核验。既有测试中，[test_observation_age_axis_contract.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_observation_age_axis_contract.py) 与 [test_spatial_observation_phase6.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_spatial_observation_phase6.py) 保护观测轴合同。
+本章的 identity 投影、聚合组、`collapse_age` 与名称目录均由同一组输入核验。既有测试中，[test_observation_age_axis_contract.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_observation_age_axis_contract.py) 与 [test_spatial_observation_phase6.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_spatial_observation_phase6.py) 保护观测轴合同。
 
 下一步阅读[历史记录与参数时间线](history.md)。

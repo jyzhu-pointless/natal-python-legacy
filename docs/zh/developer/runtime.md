@@ -13,7 +13,7 @@
 | 原生会话 | `DiscreteGenerationSession` | 持有状态、tick、RNG、执行状态与参数 |
 | 内核 | `run_tick()` 及各阶段函数 | 单步计算 |
 
-[DiscreteGenerationPopulation.run()](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/population/discrete_generation.py) 按顺序检查三个守卫（重入、失败、已完成），解析记录间隔，然后进入后端；`run_tick()` 就是"步数为 1 的 run"，并使用种群配置的记录间隔。批量运行在 Rust 内部循环，**不会在每个阶段把完整状态送回 Python**。
+[DiscreteGenerationPopulation.run()](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/population/discrete_generation.py) 按顺序检查三个守卫（重入、失败、已完成），解析记录间隔，然后进入后端；`run_tick()` 就是"步数为 1 的 run"，并使用种群配置的记录间隔。批量运行在 Rust 内部循环，**不会在每个阶段把完整状态送回 Python**。
 
 ## 一次 tick 的阶段
 
@@ -64,7 +64,7 @@ stateDiagram-v2
     Failed --> Ready: 恢复检查点或 reset
 ```
 
-原生状态只有四个：[ExecutionStatus](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/sessions/status.rs) 的 `Ready`、`Running`、`Stopped`、`Failed`。`begin()` 只在 Ready 时允许进入 Running，被拒绝时**不修改状态**，以便调用方检查。
+原生状态只有四个：[ExecutionStatus](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/sessions/status.rs) 的 `Ready`、`Running`、`Stopped`、`Failed`。`begin()` 只在 Ready 时允许进入 Running，被拒绝时**不修改状态**，以便调用方检查。
 
 核验过的迁移（`execution_state()` 返回 `(状态名, 阶段游标)`）：
 
@@ -115,12 +115,12 @@ Hook 只在构建期声明：种群对象上没有注册入口，构建后不能
 
 | 实现入口 | 本章对应职责 |
 | --- | --- |
-| [population/discrete_generation.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/population/discrete_generation.py)：`run()`、`run_tick()` | 守卫、记录间隔、批量入口 |
-| [backends/rust/rust_backend.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/backends/rust/rust_backend.py)：`RustDiscreteLifecycleBackend` | 会话创建与调用适配 |
-| [sessions/discrete_generation.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/sessions/discrete_generation.rs)：`run_inner()`、`execution_state()` | 批量循环、状态迁移、阶段游标 |
-| [kernels/discrete_generation.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/discrete_generation.rs)：`run_tick()` | 阶段顺序与边界提交 |
-| [sessions/status.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/sessions/status.rs) | 四态与 `begin()` 守卫 |
+| [population/discrete_generation.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/population/discrete_generation.py)：`run()`、`run_tick()` | 守卫、记录间隔、批量入口 |
+| [backends/rust/rust_backend.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/backends/rust/rust_backend.py)：`RustDiscreteLifecycleBackend` | 会话创建与调用适配 |
+| [sessions/discrete_generation.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/sessions/discrete_generation.rs)：`run_inner()`、`execution_state()` | 批量循环、状态迁移、阶段游标 |
+| [kernels/discrete_generation.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/discrete_generation.rs)：`run_tick()` | 阶段顺序与边界提交 |
+| [sessions/status.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/sessions/status.rs) | 四态与 `begin()` 守卫 |
 
-本章的阶段数量、时钟行为、五种状态迁移、三种停止位置、守卫消息与记录间隔均由同一组输入核验。既有测试中，[test_rust_discrete_lifecycle.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_rust_discrete_lifecycle.py) 与 [test_run_state_and_recording_lifecycle.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_run_state_and_recording_lifecycle.py) 保护离散生命周期与运行状态。
+本章的阶段数量、时钟行为、五种状态迁移、三种停止位置、守卫消息与记录间隔均由同一组输入核验。既有测试中，[test_rust_discrete_lifecycle.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_rust_discrete_lifecycle.py) 与 [test_run_state_and_recording_lifecycle.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_run_state_and_recording_lifecycle.py) 保护离散生命周期与运行状态。
 
 下一步阅读[生存与世代更替如何计算](survival.md)，展开 `early` 到 `late` 之间发生的事。

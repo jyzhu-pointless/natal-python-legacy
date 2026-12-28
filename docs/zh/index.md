@@ -1,20 +1,27 @@
-# NATAL Core 文档
+# NATAL Python Legacy 文档
 
 **N**umerical **A**ggregation **T**oolkit for **A**nalysis of **L**ifecycles
 
-[![GitHub](https://img.shields.io/github/v/release/jyzhu-pointless/natal-core?label=GitHub&color=purple)](https://github.com/jyzhu-pointless/natal-core/releases/latest)
+[![GitHub](https://img.shields.io/github/v/release/jyzhu-pointless/natal-python-legacy?label=GitHub&color=purple)](https://github.com/jyzhu-pointless/natal-python-legacy/releases/latest)
 [![PyPI](https://img.shields.io/pypi/v/natal-core.svg?label=PyPI&color=yellow)](https://pypi.org/project/natal-core/)
 [![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![NumPy](https://img.shields.io/badge/NumPy-2.0.0+-green.svg)](https://numpy.org/)
 [![Rust](https://img.shields.io/badge/engine-Rust-red.svg)](https://www.rust-lang.org/)
 [![Docs](https://img.shields.io/readthedocs/natal-core?label=docs)](https://natal-core.readthedocs.io/en/latest/)
-[![License](https://img.shields.io/badge/license-MIT-lightgrey.svg)](https://github.com/jyzhu-pointless/natal-core/blob/main/LICENSE)
+[![License](https://img.shields.io/badge/license-MIT-lightgrey.svg)](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/LICENSE)
 
-![NATAL logo](https://raw.githubusercontent.com/jyzhu-pointless/natal-core/main/natal-brand.svg)
+![NATAL logo](https://raw.githubusercontent.com/jyzhu-pointless/natal-python-legacy/main/natal-brand.svg)
 
-**NATAL Core** 是一个高性能的前向时间群体遗传学模拟引擎，支持可配置的物种生命周期。不同于逐个体模拟，它采用**数值聚合（numerical aggregation）**方法：将个体按年龄、性别、基因型等特征分组计算种群动态，通过概率分布赋予随机性，避免了逐个体遍历的开销。它支持年龄结构化和离散世代种群、精子储存、遗传预设、hook 干预，以及作为唯一执行引擎的 Rust 原生计算核心。尤其适用于**昆虫种群基因驱动（gene drive）建模**，灵活的架构也适用于更广泛的群体遗传学场景。
+> **旧版说明：** 本文档对应原以 **NATAL Core** 发布的旧版 Python 实现。
+> GitHub 仓库已更名为 `natal-python-legacy`；现有 PyPI 分发包
+> （`pip install natal-core`）与 ReadTheDocs 站点保留 `natal-core` 名称，
+> 以确保已有安装和链接继续可用。当前活跃开发已转向 Rust 重写版
+> （目前维护在 `natal-rust-first`），后者之后将占用 `natal-core` 名称。
+> Python 导入名仍为 `natal`。
 
-NATAL Core 是 NATAL 项目的一部分。完整项目还包括 **NATAL Inferencer**，这是一个基于 NATAL Core 的群体遗传学模型参数推断工具包。
+**NATAL Python Legacy** 是一个高性能的前向时间群体遗传学模拟引擎，支持可配置的物种生命周期。不同于逐个体模拟，它采用**数值聚合（numerical aggregation）**方法：将个体按年龄、性别、基因型等特征分组计算种群动态，通过概率分布赋予随机性，避免了逐个体遍历的开销。它支持年龄结构化和离散世代种群、精子储存、遗传预设、hook 干预，以及作为唯一执行引擎的 Rust 原生计算核心。尤其适用于**昆虫种群基因驱动（gene drive）建模**，灵活的架构也适用于更广泛的群体遗传学场景。
+
+NATAL Python Legacy 是 NATAL 项目的一部分。完整项目还包括 **NATAL Inferencer**，这是一个基于 NATAL Python Legacy 的群体遗传学模型参数推断工具包。
 
 ## 选择阅读路线
 
@@ -62,7 +69,7 @@ Windows：
 conda activate natal-env     # conda
 ```
 
-### 3. 安装 NATAL Core
+### 3. 安装 NATAL Python Legacy
 
 ```bash
 uv pip install natal-core
@@ -133,7 +140,7 @@ pop = (nt.DiscreteGenerationPopulation
 launch_vue(pop)
 ```
 
-更多可即时使用的示例，请参阅 GitHub 仓库中的 [demos](https://github.com/jyzhu-pointless/natal-core/tree/main/demos) 目录。
+更多可即时使用的示例，请参阅 GitHub 仓库中的 [demos](https://github.com/jyzhu-pointless/natal-python-legacy/tree/main/demos) 目录。
 
 ## 文档目录
 
@@ -141,13 +148,13 @@ launch_vue(pop)
 
 ### 第一部分：快速入门
 
-> NATAL Core 的基本概念和使用方法，帮助你快速上手。
+> NATAL Python Legacy 的基本概念和使用方法，帮助你快速上手。
 
 1. [快速入门：15 分钟上手 NATAL](1_quickstart.md)
 
 ### 第二部分：实用组件
 
-> NATAL Core 的主要组件，日常使用的核心功能。
+> NATAL Python Legacy 的主要组件，日常使用的核心功能。
 
 2. [遗传结构与实体](2_genetics.md)
 3. [种群初始化](2_population_initialization.md)
@@ -248,8 +255,11 @@ PyPI 的可信发布需要配置为使用 `wheels.yml` 工作流及其 `pypi` �
 
 ## 链接
 
-- GitHub 仓库：https://github.com/jyzhu-pointless/natal-core
+- 文档（英文）：https://natal-core.readthedocs.io/en/latest/
+- 文档（中文）：https://natal-core.readthedocs.io/zh-cn/latest/
+- GitHub 仓库：https://github.com/jyzhu-pointless/natal-python-legacy
 - PyPI 包：https://pypi.org/project/natal-core/
+- Rust 重写版（目前为 `natal-rust-first`，之后将占用 `natal-core` 名称）
 
 ## 许可证
 

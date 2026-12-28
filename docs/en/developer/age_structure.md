@@ -23,7 +23,7 @@ The essential difference from the discrete model is not "more slots" but that **
 
 ## How stored sperm joins reproduction
 
-The [age-structured reproduction stage](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/age_structured.rs) has four steps:
+The [age-structured reproduction stage](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/age_structured.rs) has four steps:
 
 ```mermaid
 flowchart TD
@@ -84,11 +84,11 @@ The last row explains why sharing a field name does not mean sharing behaviour: 
 
 | Entry point | Responsibility in this chapter |
 | --- | --- |
-| [kernels/age_structured.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/age_structured.rs): `reproduction()`, `survival()`, `aging()`, `run_tick()` | The four stages and age advancement |
+| [kernels/age_structured.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/age_structured.rs): `reproduction()`, `survival()`, `aging()`, `run_tick()` | The four stages and age advancement |
 | same file: the sperm helpers (sample matings, displace, fertilise) | Long-term sperm storage |
-| [population/age_structured.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/population/age_structured.py) | User-facing parameters and state container |
-| [data/state.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/data/state.py): `PopulationState` | `(sex, age, ZType)` counts and `(age, ♀ZType, ♂ZType)` sperm |
+| [population/age_structured.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/population/age_structured.py) | User-facing parameters and state container |
+| [data/state.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/data/state.py): `PopulationState` | `(sex, age, ZType)` counts and `(age, ♀ZType, ♂ZType)` sperm |
 
-The four-slot advancement, the oldest class falling out, newborns appearing at age 1, and the sperm tensor shape were all verified from one set of inputs. Among the existing tests, [test_age_structured_population.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_age_structured_population.py) and [test_sex_chromosome_age_structure.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_sex_chromosome_age_structure.py) protect the pre-existing age-structured behaviour.
+The four-slot advancement, the oldest class falling out, newborns appearing at age 1, and the sperm tensor shape were all verified from one set of inputs. Among the existing tests, [test_age_structured_population.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_age_structured_population.py) and [test_sex_chromosome_age_structure.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_sex_chromosome_age_structure.py) protect the pre-existing age-structured behaviour.
 
 Next, read [How density regulation and equilibrium are computed](density_regulation.md).

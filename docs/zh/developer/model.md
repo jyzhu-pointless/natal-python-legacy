@@ -93,12 +93,12 @@ P 的占位形状（0, 0, 0）是一个容易误读的细节：它不是"任何�
 
 | 实现入口 | 本章对应职责 |
 | --- | --- |
-| [builder/_base.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/builder/_base.py)：`_compile_products()`、`_definition_for_compile()`、`_publish_and_build()` | 声明日志、编译编排、候选采纳 |
-| [model/definition.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/model/definition.py) | 声明快照的字段 |
-| [model/draft.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/model/draft.py) | 规范化草稿的字段与形状 |
-| [model/assembly.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/model/assembly.py)：`build_discrete_engine_config()`、`build_config_maps()` | 默认值、维度验证与完整轴组装 |
-| [model/definition_compiler.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/model/definition_compiler.py)：`compile_definition()` | 隔离编译与失败回滚 |
+| [builder/_base.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/builder/_base.py)：`_compile_products()`、`_definition_for_compile()`、`_publish_and_build()` | 声明日志、编译编排、候选采纳 |
+| [model/definition.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/model/definition.py) | 声明快照的字段 |
+| [model/draft.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/model/draft.py) | 规范化草稿的字段与形状 |
+| [model/assembly.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/model/assembly.py)：`build_discrete_engine_config()`、`build_config_maps()` | 默认值、维度验证与完整轴组装 |
+| [model/definition_compiler.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/model/definition_compiler.py)：`compile_definition()` | 隔离编译与失败回滚 |
 
-本章的完整目录形状、P 的占位形状、缓存副本与候选隔离均由同一组输入核验。既有测试中，[test_publication_contracts.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_publication_contracts.py) 与 [test_spatial_publication.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_spatial_publication.py) 覆盖编译产物与发布之间的合同；它们不保护本章描述的缓存与隔离行为，那部分由本批核验提供证据。
+本章的完整目录形状、P 的占位形状、缓存副本与候选隔离均由同一组输入核验。既有测试中，[test_publication_contracts.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_publication_contracts.py) 与 [test_spatial_publication.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_spatial_publication.py) 覆盖编译产物与发布之间的合同；它们不保护本章描述的缓存与隔离行为，那部分由本批核验提供证据。
 
 下一步阅读[遗传预设与转换规则如何编译](genetic_compilation.md)，展开编译过程内部那条"基线 → 规则"的流水线。

@@ -69,11 +69,11 @@ flowchart TD
 
 | 实现入口 | 本章对应职责 |
 | --- | --- |
-| [kernels/rng.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/rng.rs) | `SessionRng`、`stream_seed()`、二项/泊松/多项及其连续版本 |
-| [kernels/discrete_generation.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/discrete_generation.rs) | 生命周期各阶段的抽样调用 |
-| [hooks/tick_context.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/hooks/tick_context.py)：`ctx.rng` | 回调内的受控采样器 |
-| [population/discrete_generation.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/population/discrete_generation.py)：`reset()` | 重播种与轨迹重放 |
+| [kernels/rng.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/rng.rs) | `SessionRng`、`stream_seed()`、二项/泊松/多项及其连续版本 |
+| [kernels/discrete_generation.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/discrete_generation.rs) | 生命周期各阶段的抽样调用 |
+| [hooks/tick_context.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/hooks/tick_context.py)：`ctx.rng` | 回调内的受控采样器 |
+| [population/discrete_generation.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/population/discrete_generation.py)：`reset()` | 重播种与轨迹重放 |
 
-本章的同种子一致性、换种子差异、重置重放、整数性与 60 次统计均值均由同一组输入核验。既有测试中，[test_session_state_ownership.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_session_state_ownership.py) 与 [test_spatial_session_ownership.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_spatial_session_ownership.py) 保护会话状态、种子与分段运行的既有行为。
+本章的同种子一致性、换种子差异、重置重放、整数性与 60 次统计均值均由同一组输入核验。既有测试中，[test_session_state_ownership.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_session_state_ownership.py) 与 [test_spatial_session_ownership.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_spatial_session_ownership.py) 保护会话状态、种子与分段运行的既有行为。
 
 下一步阅读[融合 Wright–Fisher 执行路径](wright_fisher.md)。

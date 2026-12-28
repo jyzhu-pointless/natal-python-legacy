@@ -70,11 +70,11 @@ flowchart LR
 
 | 实现入口 | 本章对应职责 |
 | --- | --- |
-| [population/base.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/population/base.py)：`restore_checkpoint()`、`export_state()` | 恢复入口、状态导出与时间线截断 |
-| [population/discrete_generation.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/population/discrete_generation.py)：`import_state()` | 导入状态与时间线重置 |
-| [backends/rust/rust_backend.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/backends/rust/rust_backend.py)：`restore_from_checkpoint()`、`retain_checkpoints_from()`、`truncate_checkpoints()` | 原生检查点通道 |
-| [rust/src/sessions/discrete_generation.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/sessions/discrete_generation.rs) | 检查点内容：状态、生态、RNG、执行状态 |
+| [population/base.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/population/base.py)：`restore_checkpoint()`、`export_state()` | 恢复入口、状态导出与时间线截断 |
+| [population/discrete_generation.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/population/discrete_generation.py)：`import_state()` | 导入状态与时间线重置 |
+| [backends/rust/rust_backend.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/backends/rust/rust_backend.py)：`restore_from_checkpoint()`、`retain_checkpoints_from()`、`truncate_checkpoints()` | 原生检查点通道 |
+| [rust/src/sessions/discrete_generation.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/sessions/discrete_generation.rs) | 检查点内容：状态、生态、RNG、执行状态 |
 
-本章的精确 tick 恢复、历史截断、参数回滚、RNG 继续、导入状态清空时间线与遗传表不回滚均由同一组输入核验。既有测试中，[test_run_state_and_recording_lifecycle.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_run_state_and_recording_lifecycle.py) 与 [test_native_session_contracts.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_native_session_contracts.py) 保护检查点与恢复路径。
+本章的精确 tick 恢复、历史截断、参数回滚、RNG 继续、导入状态清空时间线与遗传表不回滚均由同一组输入核验。既有测试中，[test_run_state_and_recording_lifecycle.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_run_state_and_recording_lifecycle.py) 与 [test_native_session_contracts.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_native_session_contracts.py) 保护检查点与恢复路径。
 
 下一步阅读后续的《从开发需求到可验收的改动》一章。

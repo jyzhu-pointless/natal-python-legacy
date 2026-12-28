@@ -1,6 +1,6 @@
 # How to verify numerical, state, and cross-language behaviour
 
-[The previous chapter](development.md) covered turning a request into a change; this one covers proving the change is right: where expected values come from, what counts as evidence, and how "the implementation is correct" differs from "one run looked fine". Thresholds, coverage, and gate commands live in the repository's [quality_checks_spec.md](https://github.com/jyzhu-pointless/natal-core/blob/main/quality_checks_spec.md); this chapter is about method.
+[The previous chapter](development.md) covered turning a request into a change; this one covers proving the change is right: where expected values come from, what counts as evidence, and how "the implementation is correct" differs from "one run looked fine". Thresholds, coverage, and gate commands live in the repository's [quality_checks_spec.md](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/quality_checks_spec.md); this chapter is about method.
 
 ## Four sources of expected values
 

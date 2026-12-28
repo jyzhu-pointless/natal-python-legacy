@@ -2,7 +2,7 @@
 
 前二十几章解释了机制。这一章把它们组装成工作方式：拿到一个需求时怎么问清楚、怎么定位影响范围、怎么比较方案，以及交付时该拿出什么证据。全文使用的判断标准只有一个——**改造之后哪一份数据成为权威，什么证据能区分对与错**。
 
-质量门禁、风险分类和审批流程以仓库 [AGENTS.md](https://github.com/jyzhu-pointless/natal-core/blob/main/AGENTS.md) 与 [quality_checks_spec.md](https://github.com/jyzhu-pointless/natal-core/blob/main/quality_checks_spec.md) 为准，本章不复制它们的条文。
+质量门禁、风险分类和审批流程以仓库 [AGENTS.md](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/AGENTS.md) 与 [quality_checks_spec.md](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/quality_checks_spec.md) 为准，本章不复制它们的条文。
 
 ## 先分清三类改动
 
@@ -105,6 +105,6 @@ flowchart TD
 - 图表与正文一起更新：流程、所有权或阶段改变时，图里的箭头也要改。
 - 表格里写基因型注意管道符：反引号内直接写成 `A|a`（不要转义，转义会在页面上显示多余的反斜杠）；反引号外的正文里则要写成转义形式，否则该行会被断成多一列。该结论在本仓库实测得出。
 
-浏览器界面的独立代码位于 [根目录 ui/](https://github.com/jyzhu-pointless/natal-core/tree/main/ui)，Python 服务入口位于 [frontend/webui/](https://github.com/jyzhu-pointless/natal-core/tree/main/src/natal/frontend/webui)。核心模拟指南到这里结束；界面改动还应继续追踪 session、序列化、REST/WebSocket 协议与显示组件之间的数据链路。
+浏览器界面的独立代码位于 [根目录 ui/](https://github.com/jyzhu-pointless/natal-python-legacy/tree/main/ui)，Python 服务入口位于 [frontend/webui/](https://github.com/jyzhu-pointless/natal-python-legacy/tree/main/src/natal/frontend/webui)。核心模拟指南到这里结束；界面改动还应继续追踪 session、序列化、REST/WebSocket 协议与显示组件之间的数据链路。
 
 下一步阅读[如何验证数值、状态与跨语言行为](verification.md)，或回到[阅读路线](index.md)重新选择入口。

@@ -76,12 +76,12 @@ So "the same model under a different mode gives the same answer" does not hold: 
 
 | Entry point | Responsibility in this chapter |
 | --- | --- |
-| [kernels/discrete_generation.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/discrete_generation.rs): `survival()`, `aging()` | Stage order, the age-0 product, generation replacement |
+| [kernels/discrete_generation.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/discrete_generation.rs): `survival()`, `aging()` | Stage order, the age-0 product, generation replacement |
 | same file: `scaling_factor()`, `recruit_juveniles()` | Density scaling and resampling |
-| [kernels/density_regulation.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/density_regulation.rs) | The curves of each growth mode |
-| [population/discrete_generation.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/population/discrete_generation.py): the `survival()` declaration entry | User-facing parameters (age-0 survival rates and so on) |
-| [kernels/rng.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/rng.rs) | Binomial and multinomial sampling |
+| [kernels/density_regulation.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/density_regulation.rs) | The curves of each growth mode |
+| [population/discrete_generation.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/population/discrete_generation.py): the `survival()` declaration entry | User-facing parameters (age-0 survival rates and so on) |
+| [kernels/rng.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/rng.rs) | Binomial and multinomial sampling |
 
-The `early`/`late`/aging boundary counts, the viability multiplication, the density ordering (200 → 100 → 50), and the integrality of the stochastic path were all verified from one set of inputs. Among the existing tests, [test_rust_discrete_lifecycle.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_rust_discrete_lifecycle.py), [test_discrete_population.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_discrete_population.py), and [test_frozen_lifecycle_rules.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_frozen_lifecycle_rules.py) protect the pre-existing discrete-stage behaviour.
+The `early`/`late`/aging boundary counts, the viability multiplication, the density ordering (200 → 100 → 50), and the integrality of the stochastic path were all verified from one set of inputs. Among the existing tests, [test_rust_discrete_lifecycle.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_rust_discrete_lifecycle.py), [test_discrete_population.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_discrete_population.py), and [test_frozen_lifecycle_rules.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_frozen_lifecycle_rules.py) protect the pre-existing discrete-stage behaviour.
 
 Next comes the later chapter *Age structure and long-term sperm storage*, on how a four-age-slot model expresses overlapping generations.

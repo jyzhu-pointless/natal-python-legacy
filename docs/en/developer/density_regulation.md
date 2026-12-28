@@ -88,11 +88,11 @@ The same parameters under a fixed K give 200 → 100 → 50 (scale first, then m
 
 | Entry point | Responsibility in this chapter |
 | --- | --- |
-| [kernels/density_regulation.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/density_regulation.rs) | The curves, `regulation_scaling()`, and the curve-property checks |
-| [kernels/equilibrium.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/equilibrium.rs) | `equilibrium_metrics()`: deriving `C*` and `s*` |
-| [kernels/discrete_generation.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/discrete_generation.rs): `scaling_factor()`, `recruit_juveniles()` | Competition strength, scaling, resampling |
-| [model/ecology.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/model/ecology.py) | Declaration forms for the equilibrium distribution and external expected eggs |
+| [kernels/density_regulation.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/density_regulation.rs) | The curves, `regulation_scaling()`, and the curve-property checks |
+| [kernels/equilibrium.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/equilibrium.rs) | `equilibrium_metrics()`: deriving `C*` and `s*` |
+| [kernels/discrete_generation.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/discrete_generation.rs): `scaling_factor()`, `recruit_juveniles()` | Competition strength, scaling, resampling |
+| [model/ecology.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/model/ecology.py) | Declaration forms for the equilibrium distribution and external expected eggs |
 
-The five curve values, both `C*`/`s*` derivations, the order comparison, and the degenerate branches were all verified from one set of inputs. Among the existing tests, [test_density_zero_equilibrium.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_density_zero_equilibrium.py) and [test_default_growth_mode.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_default_growth_mode.py) protect curve properties and the default mode.
+The five curve values, both `C*`/`s*` derivations, the order comparison, and the degenerate branches were all verified from one set of inputs. Among the existing tests, [test_density_zero_equilibrium.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_density_zero_equilibrium.py) and [test_default_growth_mode.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_default_growth_mode.py) protect curve properties and the default mode.
 
 Next, read [Random sampling and reproducibility](randomness.md).

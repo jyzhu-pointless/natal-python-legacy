@@ -84,11 +84,11 @@ sequenceDiagram
 
 | 实现入口 | 本章对应职责 |
 | --- | --- |
-| [rust/src/hooks/transaction.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/hooks/transaction.rs) | HookTransaction：候选、`active` 生命周期、提交 |
-| [hooks/_transaction.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/hooks/_transaction.py) | `EventTransaction` 协议与 `HookRng` 的有效期检查 |
-| [hooks/tick_context.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/hooks/tick_context.py) | `ctx.state` / `ctx.params` / `ctx.rng` / `ctx.stop()` |
-| [kernels/age_structured.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/age_structured.rs)：`EcoCtx::commit()` | 边界提交与参数日志 |
+| [rust/src/hooks/transaction.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/hooks/transaction.rs) | HookTransaction：候选、`active` 生命周期、提交 |
+| [hooks/_transaction.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/hooks/_transaction.py) | `EventTransaction` 协议与 `HookRng` 的有效期检查 |
+| [hooks/tick_context.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/hooks/tick_context.py) | `ctx.state` / `ctx.params` / `ctx.rng` / `ctx.stop()` |
+| [kernels/age_structured.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/age_structured.rs)：`EcoCtx::commit()` | 边界提交与参数日志 |
 
-本章的先前提交保留、句柄失效、采样器同一性、失败传播与停止边界均由同一组输入核验。既有测试中，[test_hook_transaction_contract.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_hook_transaction_contract.py) 与 [test_manual_event_failure_contract.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_manual_event_failure_contract.py) 保护事务边界。
+本章的先前提交保留、句柄失效、采样器同一性、失败传播与停止边界均由同一组输入核验。既有测试中，[test_hook_transaction_contract.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_hook_transaction_contract.py) 与 [test_manual_event_failure_contract.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_manual_event_failure_contract.py) 保护事务边界。
 
 下一步阅读[空间模型如何构建和共享数据](spatial.md)。

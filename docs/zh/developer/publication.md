@@ -105,12 +105,12 @@ Hook 的类型引用也会进入保留集合：声明一个作用于某类型的
 
 | 实现入口 | 本章对应职责 |
 | --- | --- |
-| [model/publication.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/model/publication.py)：`plan_projection()`、`publish_products()`、`IndexProjection`、`ensure_layout_closed()` | 种子、闭包、投影、发布与闭合检查 |
-| [genetics/structures/_helpers.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/genetics/structures/_helpers.py)：`build_compression_mask()` | 配子池共享的定点可达算法 |
-| [genetics/matrices.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/genetics/matrices.py)：`recompute_offspring_tensor()` | 在最终轴上调用 Rust 内核推导 P |
-| [builder/_registry_builder.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/builder/_registry_builder.py)：`resolve_declared_ztypes()` | 声明到完整索引的解析 |
-| [contracts/blueprint.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/contracts/blueprint.py)：`format_type_name()` | 与索引一起更换的名称目录 |
+| [model/publication.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/model/publication.py)：`plan_projection()`、`publish_products()`、`IndexProjection`、`ensure_layout_closed()` | 种子、闭包、投影、发布与闭合检查 |
+| [genetics/structures/_helpers.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/genetics/structures/_helpers.py)：`build_compression_mask()` | 配子池共享的定点可达算法 |
+| [genetics/matrices.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/genetics/matrices.py)：`recompute_offspring_tensor()` | 在最终轴上调用 Rust 内核推导 P |
+| [builder/_registry_builder.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/builder/_registry_builder.py)：`resolve_declared_ztypes()` | 声明到完整索引的解析 |
+| [contracts/blueprint.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/contracts/blueprint.py)：`format_type_name()` | 与索引一起更换的名称目录 |
 
-本章的投影结果、闭包扩张、声明保留的两组数字、闭合检查报错与压缩对照均由同一组输入核验。既有测试中，[test_publication_contracts.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_publication_contracts.py)、[test_publication.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_publication.py) 与 [test_offspring_single_derivation.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_offspring_single_derivation.py) 保护投影、发布与 P 的推导时机。
+本章的投影结果、闭包扩张、声明保留的两组数字、闭合检查报错与压缩对照均由同一组输入核验。既有测试中，[test_publication_contracts.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_publication_contracts.py)、[test_publication.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_publication.py) 与 [test_offspring_single_derivation.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_offspring_single_derivation.py) 保护投影、发布与 P 的推导时机。
 
 下一步阅读[会话如何推进一次模拟](runtime.md)。

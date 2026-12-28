@@ -76,11 +76,11 @@ Verified: `pop.demes[0]` has no `run` at all — a deme slice exposes only the a
 
 | Entry point | Responsibility in this chapter |
 | --- | --- |
-| [spatial/builder.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/spatial/builder.py) | Chain declarations, `batch_setting` heterogeneity, build |
-| [spatial/population.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/spatial/population.py): `DemeSlice` | The aligned read surface and local writes of a deme slice |
-| [rust_backend.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/backends/rust/rust_backend.py): `ecology_columns_from_drafts()`, `genetics_variant_bank()` | How ecology columns and genetic variants are organised |
-| [sessions/spatial.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/sessions/spatial.rs) | The stacked session and its scheduling |
+| [spatial/builder.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/spatial/builder.py) | Chain declarations, `batch_setting` heterogeneity, build |
+| [spatial/population.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/spatial/population.py): `DemeSlice` | The aligned read surface and local writes of a deme slice |
+| [rust_backend.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/backends/rust/rust_backend.py): `ecology_columns_from_drafts()`, `genetics_variant_bank()` | How ecology columns and genetic variants are organised |
+| [sessions/spatial.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/sessions/spatial.rs) | The stacked session and its scheduling |
 
-The stacked shape, per-deme ecology writes, the genetic fork, the absence of `run` on a slice, and the symmetric evolution of identical demes under zero migration were all verified from one set of inputs. Among the existing tests, [test_spatial_publication.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_spatial_publication.py) and [test_hook_transaction_contract.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_hook_transaction_contract.py) protect shared publication, variant relations, and the deme execution restriction.
+The stacked shape, per-deme ecology writes, the genetic fork, the absence of `run` on a slice, and the symmetric evolution of identical demes under zero migration were all verified from one set of inputs. Among the existing tests, [test_spatial_publication.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_spatial_publication.py) and [test_hook_transaction_contract.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_hook_transaction_contract.py) protect shared publication, variant relations, and the deme execution restriction.
 
 Next, read [Spatial lifecycle and the migration algorithm](migration.md).

@@ -81,11 +81,11 @@ Some changes alter **derived structure** and must be recompiled rather than writ
 
 | Entry point | Responsibility in this chapter |
 | --- | --- |
-| [population/_params_view.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/population/_params_view.py) | The read surface, attribute writes, tensor channel |
-| [builder/_runtime.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/builder/_runtime.py): `RuntimeUpdater` | Domain entry points, candidate validation, genetic recompile, commit |
-| [fitness/_writer.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/fitness/_writer.py) | Selector resolution and write paths for fitness |
-| [contracts/materialize.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/contracts/materialize.py): `contract_field_source()` | The refresh channel that only builds the requested fields |
+| [population/_params_view.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/population/_params_view.py) | The read surface, attribute writes, tensor channel |
+| [builder/_runtime.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/builder/_runtime.py): `RuntimeUpdater` | Domain entry points, candidate validation, genetic recompile, commit |
+| [fitness/_writer.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/fitness/_writer.py) | Selector resolution and write paths for fitness |
+| [contracts/materialize.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/contracts/materialize.py): `contract_field_source()` | The refresh channel that only builds the requested fields |
 
-Snapshot isolation, the shared scalar/tensor state, domain-method writes, custom round-trips, the parameter log, and every refusal were verified from one set of inputs. Among the existing tests, [test_runtime_updater_contracts.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_runtime_updater_contracts.py) and [test_conversion_refresh_contracts.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_conversion_refresh_contracts.py) protect the pre-existing runtime update behaviour.
+Snapshot isolation, the shared scalar/tensor state, domain-method writes, custom round-trips, the parameter log, and every refusal were verified from one set of inputs. Among the existing tests, [test_runtime_updater_contracts.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_runtime_updater_contracts.py) and [test_conversion_refresh_contracts.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_conversion_refresh_contracts.py) protect the pre-existing runtime update behaviour.
 
 Next, read [How hooks compile and are scheduled](hooks.md).

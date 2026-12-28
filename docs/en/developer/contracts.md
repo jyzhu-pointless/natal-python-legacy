@@ -82,13 +82,13 @@ The migration rate column is a special case: it has its own column-write channel
 
 | Entry point | Responsibility in this chapter |
 | --- | --- |
-| [contracts/blueprint.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/contracts/blueprint.py) | Fields of the frozen contract and `frozen()` |
-| [contracts/params.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/contracts/params.py) | Fields of the runtime-mutable contract |
-| [contracts/materialize.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/contracts/materialize.py) | Field conversion, copying, sentinels, the field-source table |
-| [rust/src/model/python.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/model/python.rs) | Native readers and the contiguity requirement |
-| [rust/src/model/validation.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/model/validation.rs) | State and value-domain validation |
-| [backends/rust/rust_backend.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/backends/rust/rust_backend.py) | Session creation and parameter refresh adaptation |
+| [contracts/blueprint.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/contracts/blueprint.py) | Fields of the frozen contract and `frozen()` |
+| [contracts/params.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/contracts/params.py) | Fields of the runtime-mutable contract |
+| [contracts/materialize.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/contracts/materialize.py) | Field conversion, copying, sentinels, the field-source table |
+| [rust/src/model/python.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/model/python.rs) | Native readers and the contiguity requirement |
+| [rust/src/model/validation.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/model/validation.rs) | State and value-domain validation |
+| [backends/rust/rust_backend.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/backends/rust/rust_backend.py) | Session creation and parameter refresh adaptation |
 
-The copy isolation, read-only freezing, contiguity requirement, no-copy field source, and sentinel shapes were all verified from one set of inputs. Among the existing tests, [test_contracts_materialize.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_contracts_materialize.py) and [test_native_session_contracts.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_native_session_contracts.py) protect the contract mapping and native session behaviour.
+The copy isolation, read-only freezing, contiguity requirement, no-copy field source, and sentinel shapes were all verified from one set of inputs. Among the existing tests, [test_contracts_materialize.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_contracts_materialize.py) and [test_native_session_contracts.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_native_session_contracts.py) protect the contract mapping and native session behaviour.
 
 Next, read [How a session advances one simulation](runtime.md) to see how this data is advanced inside the native session.

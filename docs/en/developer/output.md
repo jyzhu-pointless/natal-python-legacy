@@ -30,10 +30,10 @@ In one sentence each: **observation is a projection, history is a record, a chec
 
 ## Code and test entry points
 
-- [output/observation.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/output/observation.py): observation groups, masks, projection.
-- [output/_recording.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/output/_recording.py): the recording plan and mask compilation.
-- [output/history.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/output/history.py): layout, modes, row access, truncation.
-- [rust/src/output/history.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/output/history.rs), [parameter_log.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/output/parameter_log.rs): the native row and log stores.
-- [test_history_observation_contract.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_history_observation_contract.py), [test_native_history_contracts.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_native_history_contracts.py), [test_run_state_and_recording_lifecycle.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_run_state_and_recording_lifecycle.py): recording and restore contracts.
+- [output/observation.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/output/observation.py): observation groups, masks, projection.
+- [output/_recording.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/output/_recording.py): the recording plan and mask compilation.
+- [output/history.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/output/history.py): layout, modes, row access, truncation.
+- [rust/src/output/history.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/output/history.rs), [parameter_log.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/output/parameter_log.rs): the native row and log stores.
+- [test_history_observation_contract.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_history_observation_contract.py), [test_native_history_contracts.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_native_history_contracts.py), [test_run_state_and_recording_lifecycle.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_run_state_and_recording_lifecycle.py): recording and restore contracts.
 
 Start this line at [how observation turns state into results](observation.md), or rebuild the overall picture from [architecture and responsibility boundaries](architecture.md).

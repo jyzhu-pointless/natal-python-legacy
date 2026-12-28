@@ -59,7 +59,7 @@ resolve_zygote_type("a|A", species, reg)  → 索引 1
 
 ## 从模式到坐标：`IndividualSelector`
 
-`[IndividualSelector](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/patterns/individual_selector.py)` 把三个轴的条件组合成一个不可变、可哈希的选择器：
+`[IndividualSelector](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/patterns/individual_selector.py)` 把三个轴的条件组合成一个不可变、可哈希的选择器：
 
 - 一个选择器内部，**字段之间是 AND**（基因型与雌性同时成立）；
 - 一个字段的多个取值之间是 **OR**（`{A,a}` 或 `sex=["female","male"]`）；
@@ -126,13 +126,13 @@ modifier 的完整类型转换规则仍要求显式写出 `@label`；保留标�
 
 | 实现入口 | 本章对应职责 |
 | --- | --- |
-| [patterns/parser.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/patterns/parser.py) | 模式语法与解析缓存 |
-| [patterns/elements/](https://github.com/jyzhu-pointless/natal-core/tree/main/src/natal/frontend/patterns/elements) | 原子、染色体对与二倍体/单倍体模式元素 |
-| [patterns/individual_selector.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/patterns/individual_selector.py) | 三轴组合、掩码编译与空掩码报错 |
-| [patterns/selector.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/patterns/selector.py)：`resolve_zygote_type()` | 无序物种的 `|` 提升与索引解析 |
-| [registry/index.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/registry/index.py)：`resolve_ztype_indices()` | 模式到索引的落地 |
-| [output/observation.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/output/observation.py)：`build_mask_from_selectors()` | 观测组如何变成掩码 |
+| [patterns/parser.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/patterns/parser.py) | 模式语法与解析缓存 |
+| [patterns/elements/](https://github.com/jyzhu-pointless/natal-python-legacy/tree/main/src/natal/frontend/patterns/elements) | 原子、染色体对与二倍体/单倍体模式元素 |
+| [patterns/individual_selector.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/patterns/individual_selector.py) | 三轴组合、掩码编译与空掩码报错 |
+| [patterns/selector.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/patterns/selector.py)：`resolve_zygote_type()` | 无序物种的 `|` 提升与索引解析 |
+| [registry/index.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/registry/index.py)：`resolve_ztype_indices()` | 模式到索引的落地 |
+| [output/observation.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/output/observation.py)：`build_mask_from_selectors()` | 观测组如何变成掩码 |
 
-本章的语法行为、三类错误、无序入口差异、选择器组合与空掩码报错均由同一组输入核验。既有测试中，[test_genetic_patterns.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_genetic_patterns.py) 保护模式语法的既有行为；本章新增的是入口差异与错误分类的对照案例。
+本章的语法行为、三类错误、无序入口差异、选择器组合与空掩码报错均由同一组输入核验。既有测试中，[test_genetic_patterns.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_genetic_patterns.py) 保护模式语法的既有行为；本章新增的是入口差异与错误分类的对照案例。
 
 下一步阅读[从声明到编译产物](model.md)，看这些选择结果如何被组织成一次可复现的编译。

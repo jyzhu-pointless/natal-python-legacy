@@ -88,11 +88,11 @@ flowchart LR
 
 | 实现入口 | 本章对应职责 |
 | --- | --- |
-| [kernels/density_regulation.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/density_regulation.rs) | 各曲线、`regulation_scaling()` 与曲线性质检查 |
-| [kernels/equilibrium.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/equilibrium.rs) | `equilibrium_metrics()`：`C*` 与 `s*` 的推导 |
-| [kernels/discrete_generation.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/discrete_generation.rs)：`scaling_factor()`、`recruit_juveniles()` | 竞争强度、缩放与重抽样 |
-| [model/ecology.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/model/ecology.py) | 平衡分布与外部期望卵数的声明形式 |
+| [kernels/density_regulation.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/density_regulation.rs) | 各曲线、`regulation_scaling()` 与曲线性质检查 |
+| [kernels/equilibrium.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/equilibrium.rs) | `equilibrium_metrics()`：`C*` 与 `s*` 的推导 |
+| [kernels/discrete_generation.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/discrete_generation.rs)：`scaling_factor()`、`recruit_juveniles()` | 竞争强度、缩放与重抽样 |
+| [model/ecology.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/model/ecology.py) | 平衡分布与外部期望卵数的声明形式 |
 
-本章的五组曲线数值、`C*`/`s*` 的两组推导结果、顺序对照与退化行为均由同一组输入核验。既有测试中，[test_density_zero_equilibrium.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_density_zero_equilibrium.py) 与 [test_default_growth_mode.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_default_growth_mode.py) 保护曲线性质与默认模式。
+本章的五组曲线数值、`C*`/`s*` 的两组推导结果、顺序对照与退化行为均由同一组输入核验。既有测试中，[test_density_zero_equilibrium.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_density_zero_equilibrium.py) 与 [test_default_growth_mode.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_default_growth_mode.py) 保护曲线性质与默认模式。
 
 下一步阅读[随机采样与可复现性](randomness.md)。

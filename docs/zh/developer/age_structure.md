@@ -23,7 +23,7 @@ AgeStructuredPopulation.setup(species=sp, stochastic=False) \
 
 ## 存储精子如何参与繁殖
 
-[年龄结构繁殖阶段](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/age_structured.rs)分四步：
+[年龄结构繁殖阶段](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/age_structured.rs)分四步：
 
 ```mermaid
 flowchart TD
@@ -84,11 +84,11 @@ flowchart TD
 
 | 实现入口 | 本章对应职责 |
 | --- | --- |
-| [kernels/age_structured.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/kernels/age_structured.rs)：`reproduction()`、`survival()`、`aging()`、`run_tick()` | 四阶段与年龄推进 |
+| [kernels/age_structured.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/kernels/age_structured.rs)：`reproduction()`、`survival()`、`aging()`、`run_tick()` | 四阶段与年龄推进 |
 | 同上：`sperm` 相关函数（抽样交配、替换、受精） | 长时间精子存储 |
-| [population/age_structured.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/population/age_structured.py) | 用户侧参数与状态容器 |
-| [data/state.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/data/state.py)：`PopulationState` | `(sex, age, ZType)` 数量与 `(age, ♀ZType, ♂ZType)` 精子 |
+| [population/age_structured.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/population/age_structured.py) | 用户侧参数与状态容器 |
+| [data/state.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/data/state.py)：`PopulationState` | `(sex, age, ZType)` 数量与 `(age, ♀ZType, ♂ZType)` 精子 |
 
-本章的四年龄槽推进、最老年龄落出、新生儿进入 age 1 与精子张量形状均由同一组输入核验。既有测试中，[test_age_structured_population.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_age_structured_population.py) 与 [test_sex_chromosome_age_structure.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_sex_chromosome_age_structure.py) 保护年龄结构模型的既有行为。
+本章的四年龄槽推进、最老年龄落出、新生儿进入 age 1 与精子张量形状均由同一组输入核验。既有测试中，[test_age_structured_population.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_age_structured_population.py) 与 [test_sex_chromosome_age_structure.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_sex_chromosome_age_structure.py) 保护年龄结构模型的既有行为。
 
 下一步阅读[密度调节与平衡量如何计算](density_regulation.md)。

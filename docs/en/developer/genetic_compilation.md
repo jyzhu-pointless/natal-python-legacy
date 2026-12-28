@@ -76,13 +76,13 @@ This constraint explains a common mistake: subtracting mass directly from M to m
 
 | Entry point | Responsibility in this chapter |
 | --- | --- |
-| [genetics/compile.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/genetics/compile.py): `project_mendelian_maps()`, `compile_modifier_maps()` | Baseline and modifier application |
-| [builder/_registry_builder.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/builder/_registry_builder.py): `rebuild_config_maps()` | Assembling the ordered modifier list and applying it once |
-| [model/definition_compiler.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/model/definition_compiler.py): `compile_definition()` | Preset ordering, fitness insertion, manual modifiers, failure rollback |
-| [presets/](https://github.com/jyzhu-pointless/natal-core/tree/main/src/natal/frontend/presets) | Packaged rule sets (drives, mutation, cytoplasmic) |
-| [modifiers/](https://github.com/jyzhu-pointless/natal-core/tree/main/src/natal/frontend/modifiers) | Conditions and callables of individual conversion rules |
-| [genetics/matrices.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/genetics/matrices.py): `validate_meiosis_table()` | The row-sums-to-one check |
+| [genetics/compile.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/genetics/compile.py): `project_mendelian_maps()`, `compile_modifier_maps()` | Baseline and modifier application |
+| [builder/_registry_builder.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/builder/_registry_builder.py): `rebuild_config_maps()` | Assembling the ordered modifier list and applying it once |
+| [model/definition_compiler.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/model/definition_compiler.py): `compile_definition()` | Preset ordering, fitness insertion, manual modifiers, failure rollback |
+| [presets/](https://github.com/jyzhu-pointless/natal-python-legacy/tree/main/src/natal/frontend/presets) | Packaged rule sets (drives, mutation, cytoplasmic) |
+| [modifiers/](https://github.com/jyzhu-pointless/natal-python-legacy/tree/main/src/natal/frontend/modifiers) | Conditions and callables of individual conversion rules |
+| [genetics/matrices.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/genetics/matrices.py): `validate_meiosis_table()` | The row-sums-to-one check |
 
-The mutation values (0.9 versus 0.81), the recombinant gamete distribution (0.25 each), the row-sum constraint, and the preset binding error were all verified from one set of inputs. Among the existing tests, [test_point_mutation_dynamics.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_point_mutation_dynamics.py) and [test_complex_genetics_e2e.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_complex_genetics_e2e.py) protect end-to-end behaviour of existing rules.
+The mutation values (0.9 versus 0.81), the recombinant gamete distribution (0.25 each), the row-sum constraint, and the preset binding error were all verified from one set of inputs. Among the existing tests, [test_point_mutation_dynamics.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_point_mutation_dynamics.py) and [test_complex_genetics_e2e.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_complex_genetics_e2e.py) protect end-to-end behaviour of existing rules.
 
 Next, read [Reachability, index compression, and publication](publication.md) to see how this complete catalog becomes the final runtime layout.

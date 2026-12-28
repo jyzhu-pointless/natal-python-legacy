@@ -78,11 +78,11 @@ The timeline shares tick semantics with the history, so questions such as "what 
 
 | Entry point | Responsibility in this chapter |
 | --- | --- |
-| [output/_recording.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/output/_recording.py) | `RecordingPlan` and plan compilation |
-| [output/history.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/output/history.py): `PopulationLayout`, `HistorySchema`, `History` | Layout, modes, row access, truncation |
-| [rust/src/output/history.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/output/history.rs) | The native row store |
-| [rust/src/output/parameter_log.rs](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/output/parameter_log.rs) | The parameter-log store |
+| [output/_recording.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/output/_recording.py) | `RecordingPlan` and plan compilation |
+| [output/history.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/output/history.py): `PopulationLayout`, `HistorySchema`, `History` | Layout, modes, row access, truncation |
+| [rust/src/output/history.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/output/history.rs) | The native row store |
+| [rust/src/output/parameter_log.rs](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/output/parameter_log.rs) | The parameter-log store |
 
-Both modes, the axis names and shapes, the recording intervals, the eviction window, the continuing timeline, the label format, and the parameter log were all verified from one set of inputs. Among the existing tests, [test_history_observation_contract.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_history_observation_contract.py) and [test_single_history_contract.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_single_history_contract.py) protect the recording plan and history contract.
+Both modes, the axis names and shapes, the recording intervals, the eviction window, the continuing timeline, the label format, and the parameter log were all verified from one set of inputs. Among the existing tests, [test_history_observation_contract.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_history_observation_contract.py) and [test_single_history_contract.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_single_history_contract.py) protect the recording plan and history contract.
 
 Next, read [Checkpoint restoration and experiment replay](checkpoints.md).

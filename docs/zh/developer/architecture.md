@@ -45,7 +45,7 @@ flowchart TD
 | 执行 | Rust `sessions/`、`kernels/` | 持有当前数量、tick、执行状态、RNG、运行参数 | 不改写 Python 侧声明 |
 | 输出 | Rust `output/` 与 Python 包装 | 历史行、观测投影、参数日志、检查点 | 不代替当前状态 |
 
-[PopulationBuilder](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/builder/_base.py) 把入口拆成 `_compile_products()`、`_publish_and_build()` 和 `_build_published()` 三步。这个划分决定了后面所有边界：Hook 选择器、观测组和历史维度都必须绑定**最终**索引，不能提前绑定到压缩前的坐标。
+[PopulationBuilder](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/builder/_base.py) 把入口拆成 `_compile_products()`、`_publish_and_build()` 和 `_build_published()` 三步。这个划分决定了后面所有边界：Hook 选择器、观测组和历史维度都必须绑定**最终**索引，不能提前绑定到压缩前的坐标。
 
 ## 数据和执行权属于谁
 
@@ -110,10 +110,10 @@ flowchart LR
 
 ## 阅读与验证入口
 
-- [rust_backend.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/backends/rust/rust_backend.py)：合同转换、会话调用、快照与参数写入的适配层。
-- [materialize.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/contracts/materialize.py)：草稿到 `Blueprint` / `Params` 的复制规则。
-- [Rust model](https://github.com/jyzhu-pointless/natal-core/blob/main/rust/src/model/mod.rs)：原生侧的数据组织；与 Python 合同对照阅读。
-- [test_contracts_materialize.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_contracts_materialize.py)：字段映射、名称目录、custom 值、数组隔离与仅参数物化。
-- [test_hook_transaction_contract.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_hook_transaction_contract.py)：原生字段的新值、回调通道与空间执行所有权。
+- [rust_backend.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/backends/rust/rust_backend.py)：合同转换、会话调用、快照与参数写入的适配层。
+- [materialize.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/contracts/materialize.py)：草稿到 `Blueprint` / `Params` 的复制规则。
+- [Rust model](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/rust/src/model/mod.rs)：原生侧的数据组织；与 Python 合同对照阅读。
+- [test_contracts_materialize.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_contracts_materialize.py)：字段映射、名称目录、custom 值、数组隔离与仅参数物化。
+- [test_hook_transaction_contract.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_hook_transaction_contract.py)：原生字段的新值、回调通道与空间执行所有权。
 
 改变一份数据的所有者时，要沿“构建 → 传输 → 执行 → 快照 → 恢复”检查所有路径。只检查一次正常运行是否得到相同结果，无法证明共享与恢复行为仍然正确。

@@ -93,12 +93,12 @@ The internal dependency graph is validated when loaded and cached as an immutabl
 
 | Entry point | Responsibility in this chapter |
 | --- | --- |
-| [builder/_base.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/builder/_base.py): `_compile_products()`, `_definition_for_compile()`, `_publish_and_build()` | Declaration journal, compilation orchestration, candidate adoption |
-| [model/definition.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/model/definition.py) | Fields of the declaration snapshot |
-| [model/draft.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/model/draft.py) | Fields and shapes of the normalised draft |
-| [model/assembly.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/model/assembly.py): `build_discrete_engine_config()`, `build_config_maps()` | Defaults, dimension validation, complete-axis assembly |
-| [model/definition_compiler.py](https://github.com/jyzhu-pointless/natal-core/blob/main/src/natal/frontend/model/definition_compiler.py): `compile_definition()` | Isolated compilation and failure rollback |
+| [builder/_base.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/builder/_base.py): `_compile_products()`, `_definition_for_compile()`, `_publish_and_build()` | Declaration journal, compilation orchestration, candidate adoption |
+| [model/definition.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/model/definition.py) | Fields of the declaration snapshot |
+| [model/draft.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/model/draft.py) | Fields and shapes of the normalised draft |
+| [model/assembly.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/model/assembly.py): `build_discrete_engine_config()`, `build_config_maps()` | Defaults, dimension validation, complete-axis assembly |
+| [model/definition_compiler.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/src/natal/frontend/model/definition_compiler.py): `compile_definition()` | Isolated compilation and failure rollback |
 
-The complete-catalog shapes, the P placeholder, the cached copies, and candidate isolation were all verified from one set of inputs. Among the existing tests, [test_publication_contracts.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_publication_contracts.py) and [test_spatial_publication.py](https://github.com/jyzhu-pointless/natal-core/blob/main/tests/test_spatial_publication.py) cover the contract between compilation products and publication; they do not protect the caching and isolation behaviour described here, which this batch's verification supplies.
+The complete-catalog shapes, the P placeholder, the cached copies, and candidate isolation were all verified from one set of inputs. Among the existing tests, [test_publication_contracts.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_publication_contracts.py) and [test_spatial_publication.py](https://github.com/jyzhu-pointless/natal-python-legacy/blob/main/tests/test_spatial_publication.py) cover the contract between compilation products and publication; they do not protect the caching and isolation behaviour described here, which this batch's verification supplies.
 
 Next, read [How genetic presets and conversion rules compile](genetic_compilation.md) to open the baseline-to-rules pipeline inside compilation.
